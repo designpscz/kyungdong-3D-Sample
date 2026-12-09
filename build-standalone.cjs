@@ -1,0 +1,6 @@
+const fs=require('node:fs'),path=require('node:path');
+const dist=path.join(__dirname,'dist');
+const assets={};for(const name of ['EOF-1413NT.glb','RAB552-09TCAC.glb','RGI350-03TAAC.glb','studio-environment.hdr'])assets[name]=`data:${name.endsWith('.glb')?'model/gltf-binary':'application/octet-stream'};base64,${fs.readFileSync(path.join(dist,'assets',name)).toString('base64')}`;
+const safe=s=>s.replace(/<\/script/gi,'<\\/script');
+let html=fs.readFileSync(path.join(dist,'index.html'),'utf8').replace('<link rel="stylesheet" href="styles.css">',()=>`<style>${fs.readFileSync(path.join(dist,'styles.css'),'utf8')}</style>`).replace('<script type="module" src="assets/model-viewer.min.js"></script>',()=>`<script>window.__ASSETS=${JSON.stringify(assets)};</script><script type="module">${safe(fs.readFileSync(path.join(dist,'assets/model-viewer.min.js'),'utf8'))}</script>`).replace('<script defer src="app.js"></script>','').replace('environment-image="assets/studio-environment.hdr"','environment-image="neutral"').replace('</body>',()=>`<script>${safe(fs.readFileSync(path.join(dist,'app.js'),'utf8'))}</script></body>`);
+const output=path.resolve(__dirname,'../경동_3D_제품스튜디오.html');fs.writeFileSync(output,html);console.log('Standalone HTML: '+output+' ('+Math.round(Buffer.byteLength(html)/1024/1024)+' MB)');

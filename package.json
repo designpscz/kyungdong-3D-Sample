@@ -1,0 +1,7 @@
+{
+  "name": "kyungdong-product-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "경동 3D 제품 스튜디오",
+  "scripts": {"start": "node server.cjs", "build": "node build-standalone.cjs", "check": "node --check dist/app.js"}
+}

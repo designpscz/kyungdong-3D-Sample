@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f4f6">
+  <meta name="description" content="경동 제품 3종을 360°로 살펴보는 인터랙티브 3D 제품 스튜디오">
+  <title>경동나비엔 | 3D 제품 스튜디오</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="assets/model-viewer.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="경동나비엔 제품 스튜디오 처음으로"><span class="brand-symbol">N</span><span>경동나비엔<small>KYUNGDONG NAVIEN</small></span></a>
+    <div class="header-title"><strong>3D 제품 미리보기</strong><span>NAVIEN PRODUCT STUDIO</span></div>
+    <div class="studio-label"><i></i> PRODUCT STUDIO <b>360°</b></div>
+    <div class="header-end"><span>쾌적한 생활환경의 시작</span><b>제안 샘플</b></div>
+  </header>
+  <main class="workspace">
+    <aside class="catalog panel" aria-label="제품 목록">
+      <div class="catalog-header"><div class="eyebrow">EXPLORE NAVIEN</div><h1>경동 제품 찾기</h1></div>
+      <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="모델명 · 제품 검색" aria-label="모델명 또는 제품 검색"><kbd>/</kbd></label>
+      <div class="filters" aria-label="제품 분류"><button class="active" data-filter="all">전체 <span>3</span></button><button data-filter="oven">오븐 <span>1</span></button><button data-filter="hood">후드 <span>2</span></button></div>
+      <p class="result-count" id="result-count">3개 모델 · 전체 컬렉션</p>
+      <div id="product-list" class="product-list"></div>
+      <div class="catalog-footer"><i></i> 실제 3D 모델 · 360° 탐색</div>
+    </aside>
+    <section class="stage panel" aria-label="제품 3D 미리보기">
+      <div class="stage-heading"><h2>AI 3D Product Rendering</h2><p>제품의 디테일을 입체적으로, 경동 3D 제품 스튜디오</p></div>
+      <div class="model-heading"><div><div class="eyebrow" id="model-family"></div><h2 id="model-title"></h2></div><span class="source-label">제공된 3D 모델 기준 · 360° 재구성</span></div>
+      <div class="viewer-wrap" id="viewer-wrap">
+        <model-viewer id="viewer" camera-controls disable-pan touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.05" tone-mapping="neutral" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg auto" environment-image="assets/studio-environment.hdr" camera-orbit="30deg 75deg auto" aria-label="선택한 제품의 회전 가능한 3D 모델"></model-viewer>
+        <svg id="dimension-lines" class="dimension-lines" aria-hidden="true"></svg>
+        <div id="loading" class="loading"><span></span><b>3D 제품을 불러오고 있어요</b></div>
+        <div class="viewer-badge"><span data-icon="cube"></span> INTERACTIVE 3D</div>
+        <button id="fullscreen" class="icon-button fullscreen" title="전체 화면" aria-label="3D 화면 전체 화면으로 보기"><span data-icon="expand"></span></button>
+        <div id="point-caption" class="point-caption" hidden></div>
+      </div>
+      <div class="stage-bottom"><p id="viewer-hint">드래그로 회전 · 마우스 휠로 확대해 보세요.</p>
+        <div class="toolbar" aria-label="3D 보기 도구">
+          <button data-view="front"><span data-icon="front"></span>정면</button><button data-view="side"><span data-icon="side"></span>측면</button><button data-view="back"><span data-icon="back"></span>후면</button><button data-view="bottom"><span data-icon="layers"></span>하단</button>
+          <span class="tool-divider"></span><button id="dimensions" aria-pressed="false"><span data-icon="ruler"></span>치수</button><button id="points" class="active" aria-pressed="true"><span data-icon="target"></span>포인트</button>
+          <span class="tool-divider"></span><button id="rotate" class="square" title="자동 회전" aria-label="자동 회전" aria-pressed="false"><span data-icon="rotate"></span></button><button id="reset" class="square" title="시점 초기화" aria-label="시점 초기화"><span data-icon="reset"></span></button><button id="help" class="square" title="조작 방법" aria-label="조작 방법"><span data-icon="info"></span></button>
+        </div>
+      </div>
+    </section>
+    <aside class="details panel" aria-label="선택한 제품 상세 정보">
+      <div class="detail-scroll">
+        <div class="detail-overline"><span id="detail-category"></span><span id="detail-index"></span></div>
+        <h2 id="detail-title"></h2><p id="detail-description" class="detail-description"></p><div id="detail-tags" class="tags"></div>
+        <div class="detail-tabs" role="tablist" aria-label="제품 정보"><button class="active" role="tab" aria-selected="true" data-tab="info">핵심 정보</button><button role="tab" aria-selected="false" data-tab="image">제품 이미지</button><button role="tab" aria-selected="false" data-tab="spec">전체 사양</button></div>
+        <div id="detail-content" role="tabpanel"></div>
+      </div>
+      <div class="purchase"><div class="eyebrow">제품 구매 안내</div><h3>경동의 제품을 만나보세요</h3><p id="purchase-model"></p><a id="product-link" class="purchase-button" href="https://www.navienhouse.com/" target="_blank" rel="noopener noreferrer">공식 제품 정보 보기<span data-icon="external"></span></a><small>판매가 및 구매 조건은 공식 판매처에서 확인하세요.</small></div>
+    </aside>
+  </main>
+  <dialog id="help-dialog"><button class="dialog-close icon-button" aria-label="닫기"><span data-icon="close"></span></button><div class="help-visual" data-icon="rotate"></div><div class="eyebrow">EXPLORE IN 360°</div><h2>직접 돌려보면 더 잘 보여요.</h2><p>마우스로 드래그해 제품을 회전하고,<br>휠을 굴려 디테일을 확대해 보세요.</p><div class="help-tips"><span><b>모바일</b> 한 손가락으로 회전 · 두 손가락으로 확대</span><span><b>포인트</b> 제품 위 번호를 눌러 각 부분 살펴보기</span><span><b>치수</b> 3D 모델의 가로 · 높이 · 깊이 확인</span></div><button class="primary dialog-close">둘러보기</button></dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
