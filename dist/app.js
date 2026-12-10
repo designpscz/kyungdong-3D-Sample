@@ -58,12 +58,13 @@ function selectProduct(id,initial=false){
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
   mv.src=asset(`${p.id}.glb`);hidePointCaption();$('#dimension-lines').innerHTML='';
   $$('.toolbar [data-view]').forEach(b=>b.classList.remove('active'));
-  renderList();renderDetails();
+  renderList();renderDetails();renderFsSide();
   const url=new URL(location.href);url.searchParams.set('product',p.id);try{history.replaceState(null,'',url);}catch{}
 }
 mv.addEventListener('load',()=>{
   loaded=true;$('#loading').classList.add('hide');modelSize=mv.getDimensions();modelCenter=mv.getBoundingBoxCenter();
-  prepareOvenDoor();
+  snapPointsToSurface();
+  prepareOvenDoor();updateDoorButton();
   buildHotspots();if(tab==='info')renderDetails();
   prepareTaskLights();
   prepareColors();
@@ -94,7 +95,24 @@ function prepareOvenDoor(){
     ovenDoor.setOpen(ovenOpen,false);
   }catch(error){console.warn('Oven door could not be prepared:',error.message);}
 }
+// 확대보기(전체 화면) 우측 상단 패널: 고를 수 있는 색상, 후드는 조명, 오븐은 도어 버튼.
+function renderFsSide(){
+  const p=selected;
+  const colors=p.colors?`<div class="fs-panel fs-colors" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="fs-color" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:'';
+  const control=(id,ic,label,status)=>`<div class="fs-panel"><button id="${id}" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon(ic)}</span><span class="fs-control-label">${label}</span><b>${status}</b></button></div>`;
+  const side=$('#fs-side');
+  side.innerHTML=colors+(p.category==='oven'?control('fs-door','door','도어 열기','닫힘'):p.category==='hood'?control('fs-light','bulb','조명 켜기','OFF'):'');
+  side.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
+  const door=$('#fs-door'),light=$('#fs-light');
+  if(door)door.onclick=toggleOvenDoor;if(light)light.onclick=toggleTaskLights;
+  updateDoorButton();updateLightButton();
+}
+function setFsControl(button,on,disabled,label,status){
+  if(!button)return;button.disabled=disabled;button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));
+  button.querySelector('.fs-control-label').textContent=label;button.querySelector('b').textContent=status;
+}
 function updateDoorButton(){
+  setFsControl($('#fs-door'),ovenOpen,!loaded||!ovenDoor,ovenOpen?'도어 닫기':'도어 열기',ovenOpen?'열림':'닫힘');
   const button=$('#door-toggle');if(!button)return;
   button.disabled=!loaded||!ovenDoor;updatePressed('door-toggle',ovenOpen);
   button.dataset.state=ovenOpen?'open':'closed';$('#door-label').textContent=ovenOpen?'도어 닫기':'도어 열기';
@@ -107,10 +125,9 @@ function toggleOvenDoor(){
 function updateOvenHotspots(){
   if(!ovenDoor)return;
   mv.querySelectorAll('[data-oven-part]').forEach(button=>{
-    const point=selected.points[Number(button.dataset.pointIndex)];
     if(button.dataset.ovenPart==='interior')button.hidden=ovenDoor.progress<.25;
     if(button.dataset.ovenPart==='door'){
-      const position=point[2].map((v,i)=>modelCenter[['x','y','z'][i]]+v*modelSize[['x','y','z'][i]]);
+      const position=pointPosition(Number(button.dataset.pointIndex));
       const transformed=ovenDoor.transformDoorPoint(position).join(' ');button.dataset.position=transformed;
       mv.updateHotspot({name:button.slot,position:transformed});
     }
@@ -118,8 +135,9 @@ function updateOvenHotspots(){
   schedulePointCaption();
 }
 function updateLightButton(){
-  const button=$('#light-toggle');if(!button)return;
   const on=lightStates.get(selected.id)||false;
+  setFsControl($('#fs-light'),on,!loaded||!lightControls,on?'조명 끄기':'조명 켜기',on?'ON':'OFF');
+  const button=$('#light-toggle');if(!button)return;
   updatePressed('light-toggle',on);$('#light-label').textContent=on?'조명 끄기':'조명 켜기';$('#light-status').textContent=on?'ON':'OFF';
   button.disabled=!loaded||!lightControls;
   const lightView=$('#light-view');if(lightView){lightView.hidden=!on;lightView.disabled=button.disabled;}
@@ -183,11 +201,73 @@ function toggleTaskLights(){
   applyTaskLights(!lightStates.get(selected.id));hidePointCaption();
 
 }
+// 포인트 좌표는 모델 외곽 상자 기준 비율이라, 그대로 두면 기울어지거나 들어간 면에서 공중에 뜬다.
+// 모델을 불러온 직후(오븐 도어가 닫힌 상태) 실제 제품 표면을 찾아 그 위에 포인트를 붙이고,
+// 그 면의 바깥 방향을 hotspot normal로 쓴다. 오븐 내부 포인트는 그대로 둔다.
+let pointAnchors=[];
+function boxPoint(v){return v.map((value,n)=>modelCenter[['x','y','z'][n]]+value*modelSize[['x','y','z'][n]]);}
+function snapPointsToSurface(){
+  pointAnchors=[];
+  let tris;
+  try{
+    const scene=window.NavienThree.getScene(mv),V=window.NavienThree.Vector3,list=[];
+    scene.target.updateMatrixWorld(true);const toTarget=scene.target.matrixWorld.clone().invert();
+    scene.model.traverse(o=>{
+      if(!o.isMesh||!o.visible)return;
+      const g=o.geometry,pos=g.attributes.position,index=g.index,m=toTarget.clone().multiply(o.matrixWorld),v=new V();
+      const verts=new Float32Array(pos.count*3);for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(m);verts[i*3]=v.x;verts[i*3+1]=v.y;verts[i*3+2]=v.z;}
+      list.push({verts,index:index?index.array:null,count:index?index.count:pos.count});
+    });
+    tris=list;
+  }catch(error){console.warn('Point surface snapping skipped:',error.message);return;}
+  const size=[modelSize.x,modelSize.y,modelSize.z];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  selected.points.forEach((point,i)=>{
+    if(point[4]==='interior')return;
+    // 1) 설계 위치가 놓인 외곽 상자 면 바깥에서 안쪽으로 광선을 쏘아 처음 닿는 표면(정면의 패널·디스플레이 등).
+    // 2) 광선이 설계 위치에서 너무 멀리 가서 닿으면(아래가 뚫린 후드의 안쪽 벽 등) 설계 위치에서 가장 가까운 표면.
+    const v=point[2],target=boxPoint(v),outward=v.map((x,k)=>x*size[k]);
+    const axis=[0,1,2].reduce((m,n)=>Math.abs(v[n])>Math.abs(v[m])?n:m,0),sign=Math.sign(v[axis])||1;
+    const origin=[...target];origin[axis]=modelCenter[['x','y','z'][axis]]+sign*(size[axis]/2+.05);
+    const dir=[0,0,0];dir[axis]=-sign;
+    let hit=Infinity,hitNormal=null,near=Infinity,nearPoint=null,nearNormal=null;
+    for(const {verts,index,count} of tris)for(let t=0;t<count;t+=3){
+      const ia=(index?index[t]:t)*3,ib=(index?index[t+1]:t+1)*3,ic=(index?index[t+2]:t+2)*3;
+      const a=[verts[ia],verts[ia+1],verts[ia+2]],b=[verts[ib],verts[ib+1],verts[ib+2]],c=[verts[ic],verts[ic+1],verts[ic+2]];
+      const e1=sub(b,a),e2=sub(c,a),p=cross(dir,e2),det=dot(e1,p);
+      if(Math.abs(det)>1e-12){
+        const s=sub(origin,a),u=dot(s,p)/det;
+        if(u>=0&&u<=1){const q=cross(s,e1),w=dot(dir,q)/det;if(w>=0&&u+w<=1){const dist=dot(e2,q)/det;if(dist>1e-5&&dist<hit){hit=dist;hitNormal=cross(e1,e2);}}}
+      }
+      const cp=closestOnTriangle(target,a,b,c,sub,dot),d=sub(target,cp),dist=dot(d,d);
+      if(dist<near){near=dist;nearPoint=cp;nearNormal=cross(e1,e2);}
+    }
+    const hitPoint=hitNormal&&origin.map((x,k)=>x+dir[k]*hit),useHit=hitPoint&&Math.abs(hitPoint[axis]-target[axis])<=size[axis]*.25;
+    const position=useHit?hitPoint:nearPoint,normal=useHit?hitNormal:nearNormal;
+    if(!position)return;
+    const length=Math.hypot(...normal);if(!length)return;
+    let n=normal.map(x=>x/length);if(dot(n,outward)<0)n=n.map(x=>-x);
+    pointAnchors[i]={position,normal:n};
+  });
+}
+// 삼각형 abc 위에서 점 p에 가장 가까운 점 (Ericson, Real-Time Collision Detection 5.1.5).
+function closestOnTriangle(p,a,b,c,sub,dot){
+  const ab=sub(b,a),ac=sub(c,a),ap=sub(p,a),d1=dot(ab,ap),d2=dot(ac,ap);
+  const at=(s,t)=>[a[0]+ab[0]*s+ac[0]*t,a[1]+ab[1]*s+ac[1]*t,a[2]+ab[2]*s+ac[2]*t];
+  if(d1<=0&&d2<=0)return a;
+  const bp=sub(p,b),d3=dot(ab,bp),d4=dot(ac,bp);if(d3>=0&&d4<=d3)return b;
+  const vc=d1*d4-d3*d2;if(vc<=0&&d1>=0&&d3<=0)return at(d1/(d1-d3),0);
+  const cp=sub(p,c),d5=dot(ab,cp),d6=dot(ac,cp);if(d6>=0&&d5<=d6)return c;
+  const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0)return at(0,d2/(d2-d6));
+  const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0){const w=(d4-d3)/((d4-d3)+(d5-d6));return [b[0]+(c[0]-b[0])*w,b[1]+(c[1]-b[1])*w,b[2]+(c[2]-b[2])*w];}
+  const denom=1/(va+vb+vc);return at(vb*denom,vc*denom);
+}
+function pointPosition(i){return pointAnchors[i]?.position||boxPoint(selected.points[i][2]);}
 function buildHotspots(){
   mv.querySelectorAll('button,[slot^="hotspot-"]').forEach(e=>e.remove());
   if(!loaded)return;
   if(showPoints&&!showDimensions)selected.points.forEach((point,i)=>{
-    const b=document.createElement('button');b.className='hotspot';b.textContent=i+1;b.slot=`hotspot-point-${i}`;b.dataset.position=point[2].map((v,n)=>modelCenter[['x','y','z'][n]]+v*modelSize[['x','y','z'][n]]).join(' ');b.dataset.normal=point[2].map(v=>Math.sign(v)).join(' ');b.dataset.visibilityAttribute='visible';b.setAttribute('aria-label',point[0]);b.setAttribute('aria-controls','point-caption');b.setAttribute('aria-expanded','false');b.onclick=()=>focusPoint(i);mv.append(b);
+    const b=document.createElement('button');b.className='hotspot';b.textContent=i+1;b.slot=`hotspot-point-${i}`;b.dataset.position=pointPosition(i).join(' ');b.dataset.normal=(pointAnchors[i]?.normal||point[2].map(v=>Math.sign(v))).join(' ');b.dataset.visibilityAttribute='visible';b.setAttribute('aria-label',point[0]);b.setAttribute('aria-controls','point-caption');b.setAttribute('aria-expanded','false');b.onclick=()=>focusPoint(i);mv.append(b);
     if(selected.id==='EOF-1413NT'&&point[4]){b.dataset.ovenPart=point[4];b.dataset.pointIndex=i;if(point[4]==='interior')b.dataset.normal='0 0 1';}
   });
   updateOvenHotspots();
