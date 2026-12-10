@@ -13,7 +13,7 @@ for(const [name,url] of Object.entries(context.window.__ASSETS)){
   }else if(name.endsWith('.glb')){
     assert.equal(buffer.subarray(0,4).toString(),'glTF');
     assert.equal(buffer.readUInt32LE(8),buffer.length,'Embedded GLB length must match its header');
-    if(name==='RAB552-09TCAC.glb')assert.deepEqual(buffer,fs.readFileSync(path.join(__dirname,'source-assets',name)),'RAB body must match the supplied model without old lamp geometry');
+    if(name==='RAB552-09TCAC.glb'||name==='ERI-6553AF.glb')assert.deepEqual(buffer,fs.readFileSync(path.join(__dirname,'source-assets',name)),`${name} must match the supplied model`);
   }else if(name.endsWith('.webp')){
     assert.equal(buffer.subarray(0,4).toString(),'RIFF');
     assert.equal(buffer.subarray(8,12).toString(),'WEBP');
@@ -26,4 +26,4 @@ assert.equal(scripts.find(([,attributes])=>attributes.includes('module'))[2],fs.
 assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/lighting-scene.js'),'utf8')),'Standalone must embed its task-light scene script');
 assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/oven-door.js'),'utf8')),'Standalone must embed its oven door animation script');
 assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/rab-power.js'),'utf8')),'Standalone must embed its RAB power indicators script');
-console.log('Standalone verified: 3 complete GLB models, valid HDR decoder suffix, preserved lighting bytes and door animation scripts.');
+console.log('Standalone verified: 4 complete GLB models, valid HDR decoder suffix, preserved lighting bytes and door animation scripts.');
