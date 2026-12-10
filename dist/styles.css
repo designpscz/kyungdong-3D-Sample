@@ -46,3 +46,99 @@ model-viewer{--progress-bar-color:transparent;--progress-bar-height:0px}model-vi
 .fs-color[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft);font-weight:700}
 .fs-panel .lighting-toggle{padding:10px}
 @media(max-width:620px){.fs-side{width:auto;align-items:flex-end}.fs-colors{flex-direction:row}.fs-color{width:40px;padding:0;gap:0;justify-content:center;font-size:0}}
+/* ===== 듀오백 스튜디오와 UI 맞춤 (assets/studio.css 기준 수치) =====
+   색·글꼴·자간은 모든 화면에 적용하고, 크기·간격은 3단 화면(1381px 이상)에서만 바꿔
+   기존 태블릿·모바일 배치는 그대로 둔다. */
+:root{--accent:#1fa497;--accent-dark:#117a70;--accent-soft:#e9f6f4;--ink:#26282b;--muted:#8b9096;--border:#e4e6e8;--bg:#f3f4f5;font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.dimension-lines text{font-family:inherit}
+.hotspot{width:24px;height:24px;border-width:1.5px;background:rgba(255,255,255,.96);font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+@media(min-width:1381px){
+  .topbar{height:60px;padding:0 24px;gap:14px}
+  .header-title{padding-left:14px;gap:14px}
+  .header-title strong{font-size:15px}
+  .header-title>span{letter-spacing:.14em;color:var(--muted)}
+  .studio-label{position:static;transform:none;margin:0 auto;font-weight:600;letter-spacing:.22em;color:#55595e}
+  .studio-label b{padding:4px 10px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft)}
+  .header-end{margin-left:0;gap:10px}
+  .header-end>span{letter-spacing:.16em;color:var(--muted)}
+  .header-end b{display:inline-block;font-size:11px;font-weight:600;padding:4px 10px;color:#55595e;letter-spacing:0}
+  .workspace{height:calc(100dvh - 60px);padding:16px;grid-template-columns:300px minmax(0,1fr) 350px;gap:16px}
+  .panel{border-radius:18px;box-shadow:0 1px 2px rgba(20,30,40,.04)}
+  .eyebrow{font-weight:600;letter-spacing:.16em;line-height:normal}
+  /* 왼쪽: 제품 찾기 */
+  .catalog{padding:22px 16px 14px}
+  .catalog h1{letter-spacing:-.01em;margin:6px 0 16px;line-height:normal}
+  .search{height:44px;gap:8px;background:#fafbfb;color:var(--muted)}
+  .search input{font-size:14px}
+  .search kbd{padding:1px 6px;border-radius:5px}
+  .filters{gap:8px;margin:14px 0 12px}
+  .filters button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:600;color:#55595e}
+  .filters button span{font-size:11px;font-weight:600}
+  .result-count{font-size:12px;color:var(--muted);margin:2px 2px 10px}
+  .product-card{gap:12px;padding:10px;border-radius:14px;margin:0 0 8px;min-height:0}
+  .product-card.active{background:#fff;box-shadow:0 0 0 1px var(--accent),0 6px 16px rgba(31,164,151,.12)}
+  .product-card .thumb{width:62px;height:62px}
+  .product-card strong{font-size:14px;letter-spacing:-.01em;margin-bottom:0}
+  .product-card .card-category{font-size:12px;color:var(--muted);margin:2px 0 3px;line-height:normal}
+  .card-note{font-size:13px;line-height:19px;margin-top:0}
+  .product-list{padding:2px 6px 8px 2px;margin-right:-8px}
+  .product-card .swatches{margin-top:5px}
+  .product-card .swatches i{width:9px;height:9px;border-color:rgba(0,0,0,.14)}
+  .catalog-footer{font-size:11px;color:var(--muted);padding-top:12px;margin-top:4px}
+  /* 가운데: 3D 뷰어 */
+  .stage{padding:24px 24px 18px}
+  .stage-heading h2{letter-spacing:-.01em;margin:0}
+  .stage-heading p{font-size:16px;line-height:normal;margin-top:10px}
+  .model-heading{margin-top:24px}
+  .viewer-wrap{margin-top:-45px}
+  .fullscreen{top:19px}
+  .model-heading h2{font-size:30px;letter-spacing:-.02em}
+  .source-label{font-size:11px;color:var(--muted)}
+  .stage-bottom>p{font-size:12px;color:#8f9398;margin:13px 0 10px}
+  .toolbar{border-radius:14px;border-color:#eef0f1;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .toolbar button{height:42px;padding:0 13px;font-size:13px;color:#3a3d40;border-color:#e3e5e7}
+  .toolbar button.active{color:var(--accent-dark);border-color:var(--accent)}
+  .toolbar button svg{width:18px;height:18px}
+  .toolbar .square{width:42px;padding:0}
+  .tool-divider{height:26px;background:#e6e8ea;margin:0 4px}
+  /* 오른쪽: 제품 정보 */
+  .detail-scroll{padding:22px 22px 18px}
+  .detail-overline{align-items:center;font-weight:600;color:var(--muted)}
+  #detail-category{letter-spacing:.16em}
+  #detail-index{font-size:12px}
+  .details h2{font-size:30px;letter-spacing:-.02em;margin:14px 0 0;line-height:normal}
+  .detail-description{font-size:14px;line-height:1.55;color:#55595e;margin:8px 0 0}
+  .tags{gap:6px;margin-top:14px}
+  .tags span{font-size:12px;padding:4px 8px;border-radius:7px;color:#55595e}
+  .detail-tabs{border-radius:12px;background:#f2f3f4;margin:20px 0 18px}
+  .detail-tabs button{height:38px;padding:0;font-size:14px;font-weight:600;color:var(--muted)}
+  .detail-tabs button.active{color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .section-label{font-size:14px;margin:0 0 4px}
+  .section-subtitle{font-size:14px;color:#55595e;margin:0 0 12px}
+  .color-option{height:40px;padding:0 12px 0 8px;font-size:13px;font-weight:600;margin:0 0 18px}
+  .color-option i{width:20px;height:20px;border-color:rgba(0,0,0,.15)}
+  .color-options{margin:0 0 18px}
+  .color-options .color-option[aria-checked="true"]{font-weight:600}
+  .summary-box{padding:16px 18px;border-radius:14px;margin-bottom:20px}
+  .summary-box>.eyebrow{font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted)}
+  .summary-box h3{font-size:21px;letter-spacing:-.01em;margin:4px 0 0}
+  .summary-box>p{font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}
+  .feature-list{gap:6px;margin-top:8px}
+  .feature-row{gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;transition:border-color .15s}
+  .feature-row:hover{border-color:var(--accent)}
+  .feature-row>span{width:20px;height:20px;margin-top:1px;border:0;background:var(--accent-soft);color:var(--accent-dark);font-weight:700}
+  .feature-row b{font-size:13px;line-height:1.5;margin:0}
+  .feature-row p{font-size:12px;line-height:1.5;color:var(--muted);margin-top:2px}
+  .spec-table{font-size:13px}
+  .spec-table th,.spec-table td{padding:11px 0}
+  .spec-table th{font-weight:600;color:var(--muted)}
+  /* 오른쪽 아래: 구매·출시 안내 */
+  .purchase{padding:16px 22px 18px}
+  .purchase .eyebrow{font-size:13px;font-weight:400;color:#55595e}
+  .purchase h3{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:normal;color:var(--ink);margin:6px 0 0}
+  .purchase>p{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .purchase-button,.launch-status{height:54px;margin-top:12px;padding:0 20px;border-radius:12px;font-size:16px;font-weight:700;display:flex;align-items:center}
+  .launch-status{justify-content:center}
+  .purchase>small{font-size:11px;line-height:normal;color:var(--muted);margin-top:8px}
+}
