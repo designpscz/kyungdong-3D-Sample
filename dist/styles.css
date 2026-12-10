@@ -142,3 +142,8 @@ body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
   .launch-status{justify-content:center}
   .purchase>small{font-size:11px;line-height:normal;color:var(--muted);margin-top:8px}
 }
+
+/* A softly dimmed 3D stage makes the task light visible on white products. */
+.stage,#viewer-wrap{transition:background-color .35s ease}
+.stage.has-task-light,#viewer-wrap.has-task-light{background-color:#dfe5eb}
+@media(prefers-reduced-motion:reduce){.stage,#viewer-wrap{transition:none}}

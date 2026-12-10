@@ -1,15 +1,17 @@
 /* Product content comes from the supplied models. Published RAB dimensions are
    sourced separately; dimensions calculated from 3D models are labelled as such. */
-const asset = name => window.__ASSETS?.[name] || `assets/${name}`;
+const assetRevisions={'RAB552-09TCAC.glb':'cf832b2763ae','RAB552-09TCAC.webp':'5540aceb2d9f'};
+const asset = name => window.__ASSETS?.[name] || `assets/${name}${assetRevisions[name]?'?v='+assetRevisions[name]:''}`;
 const PRODUCTS = [
-  {"id":"EOF-1413NT","scenes":[{"src":"scenes/EOF-1413NT-1.webp","alt":"주방에 놓인 나비엔 매직 멀티 광파 오븐"},{"src":"scenes/EOF-1413NT-2.webp","alt":"나비엔 매직 오븐에서 꺼낸 로스트 요리"}],"comingSoon":true,"category":"oven","categoryName":"멀티 광파 오븐","name":"멀티 광파 오븐","family":"NAVIEN MAGIC · MULTI OVEN","description":"에어프라이·전자레인지·오븐·그릴 등 10가지 조리 기능과 트리플 히팅, 80가지 자동요리를 담은 나비엔 매직 멀티 광파 오븐.","tags":["10가지 조리 기능","트리플 히팅","80가지 자동요리"],"color":"화이트","swatch":"#eeefeb","orbit":"30deg 75deg auto","size":"520 × 528 × 327",specs:[["용량","30L(가용용량 17L)"],["정격전압","220V / 60Hz"],["최대소비전력",[["전자레인지","1,500W"],["오븐","2,400W"],["그릴","2,400W"]]],["고주파출력","전자레인지 1,000W"],["제품사이즈",[["조리실","(W)351 X (D)351 X (H)240.5mm"],["제품 외형","(W)520 X (D)528 X (H)327mm"]]],["제품중량","19.2kg"],["구성품","오븐팬, 낮은석쇠, 높은석쇠, 오븐장갑"],["KC인증번호","SU07788-18005"],["전파인증번호","R-R-T8R-EON-CP3A"]],"points":[["10가지 조리 기능","에어프라이·전자레인지·오븐·그릴·간편식·토스트·베이킹·발효·식품건조·해동을 하나의 오븐으로 사용할 수 있습니다.",[0.39,0.1,0.5],"front"],["트리플 히팅","원적외선 빛, 컨벡션 대류 열풍, 1,000W 고주파 출력으로 겉부터 속까지 조리합니다.",[-0.09,0.02,-0.3],"front","interior"],["80가지 자동요리","메뉴를 선택하면 온도와 시간을 직접 맞추지 않아도 다양한 요리를 간편하게 조리할 수 있습니다.",[0.39,0.26,0.51],"front"],["Pull-down 도어","문을 아래로 내리는 방식으로 음식을 넣고 꺼낼 수 있습니다. 도어 열기 버튼으로 내부 구조를 살펴보세요.",[-0.1,0.34,0.52],null,"door"],["LED 가이드 라이팅 · 터치 & 다이얼","사용 중인 기능을 LED 가이드 라이팅으로 확인하고, 터치 버튼과 다이얼을 눌러 설정할 수 있습니다.",[0.39,-0.2,0.52],"front"],["스테인리스 조리실 · 히든 광파 그릴","스테인리스 소재의 내부와 히든 광파 그릴로 조리실을 닦아 관리할 수 있습니다.",[-0.09,0.34,-0.02],"front","interior"],["30L 조리실 · 분리형 회전접시","용량은 30L, 가용용량은 17L입니다. 회전접시를 분리해 세척하고 오븐팬과 높은·낮은 석쇠를 요리에 맞춰 활용할 수 있습니다.",[-0.09,-0.31,0.05],"front","interior"]],"url":null},
-  {id:'RAB552-09TCAC',scenes:[{"src":"scenes/RAB552-09TCAC-1.jpg","alt":"모던한 주방에 설치된 나비엔 매직 박스 3D 에어후드"},{"src":"scenes/RAB552-09TCAC-2.jpg","alt":"벽에 설치된 나비엔 매직 박스 3D 에어후드"},{"src":"scenes/RAB552-09TCAC-3.jpg","alt":"요리 중인 주방 위에서 작동하는 나비엔 매직 박스 3D 에어후드"}],category:'hood',categoryName:'3D 에어후드',name:'3D 에어후드 박스형',family:'NAVIEN MAGIC · AIR HOOD',description:'박스형 디자인의 나비엔 매직 3D 에어후드. 전면 디자인과 하부 흡입부를 다양한 각도에서 확인하세요.',tags:['3D 에어후드','박스형','스테인리스'],color:'화이트, 실버',swatch:'#b5b9bc',defaultColor:1,colors:[{name:'화이트',swatch:'#f4f4f1',materials:{'Brushed stainless | front and lower skin':[[.86,.86,.84,1],.04,.4],'Brushed stainless | side skins':[[.8,.8,.78,1],.04,.42]}},{name:'실버',swatch:'#b5b9bc'}],orbit:'-30deg 75deg auto',size:'898 × 520 × 350',specs:[["사이즈(mm)","가로너비 900"],["풍량","550/350/280/180 CMH(100Pa, 4단)<br>250/200/150(가스)"],["소음","41~55dB"],["색상","화이트, 실버"],["타입","3D에어후드"],["사이즈(가로너비)","900mm"],["운전 단수","전기 4단, 가스 3단"],["주요 기능","저소음모터(BLDC), 3D에어커튼, 전기레인지 연동, 가스레인지 연동"]],source:'https://www.kdnavien.co.kr/upload/products/product-doc/20250918100337238.pdf',featureSource:'https://www.navienhouse.com/products/G2000030029',points:[["3D 에어커튼 · 무빙 블레이드","요리할 때 발생하는 연기와 냄새, 유해 물질의 확산을 줄이는 에어커튼. 전기·가스레인지에 맞춰 바람 방향과 풍량을 달리합니다.",[-0.28,-0.48,0.33],"bottom"],["저소음 BLDC 모터","BLDC 모터로 조리 중 발생하는 미세먼지와 유해 물질을 배출합니다.",[0.12,0.49,-0.12],"back"],["자동운전 · 레인지 연동","조리 시작에 맞춰 작동하고 풍량을 자동 조절합니다. 조리 후에는 잔여 유해 물질 배출을 위해 연장 운전한 뒤 종료합니다. 기성 전기레인지는 별매 연동키트가 필요합니다.",[0,-0.03,0.51],"front"],["터치 디스플레이 · LED 조명","경사진 패널의 터치 버튼으로 손쉽게 조작하고, LED 조명으로 조리 공간을 밝힐 수 있습니다.",[0.32,-0.48,0.34],"bottom"],["분리·세척하는 스테인리스 필터","손잡이로 필터를 분리해 청소할 수 있습니다. 고온에 강한 금속 소재로 식기세척기를 이용한 관리도 가능합니다.",[-0.05,-0.5,-0.08],"bottom"],["필터 청소 알림 · 오일 콜렉터","필터 청소 시점을 디스플레이로 알려줍니다. 오일 콜렉터는 흡입한 기름이 떨어지는 것을 막고 청소 시점 확인을 돕습니다.",[0.28,-0.5,-0.18],"bottom"],["역류방지 전동댐퍼","배기구를 통해 들어오는 외부의 불쾌한 냄새와 공기, 소음을 차단하도록 설계했습니다.",[0,0.5,-0.12],"back"]],url:'https://www.navienhouse.com/products/G2000030029'},
-  {"id":"RGI350-03TAAC","scenes":[{"src":"scenes/RGI350-03TAAC-1.webp","alt":"주방에 설치된 나비엔 매직 연동형 아일랜드 후드"},{"src":"scenes/RGI350-03TAAC-2.webp","alt":"아일랜드 후드가 설치된 주방에서 여유롭게 요리하는 모습"}],"comingSoon":true,"category":"hood","categoryName":"아일랜드 후드","name":"연동형 아일랜드 후드","family":"NAVIEN MAGIC · ISLAND HOOD","description":"나비엔 매직 연동형 아일랜드 후드. 연동을 지원하는 나비엔 매직 인덕션과 연결해 후드와 조명을 켜고, 화력에 맞춰 풍량을 자동 조절합니다.","tags":["인덕션 자동 연동","아일랜드형","스마트 앱"],"color":"스테인리스 스틸","swatch":"#919596","orbit":"43.1deg 86.5deg auto","size":"360 × 360 × 750",specs:[["풍량(CMH)","450 / 400 / 290 (100Pa, 3단, 320)"],["소음(dB)","51 / 50 / 48"],["사이즈 (W x D x H, mm)","360 x 360 x 750"],["중량(Kg)","16kg"],["덕트 연결구(Φ)","125"],["전원","220V, 60Hz"],["소비전력(W)","102W"],["스위치","3단 터치 스위치"],["필터","알루미늄 3중망 필터 + STS 타공망 필터"],["소재","스테인리스 스틸"],["조명","LED 램프"],["팬","AC 팬"]],"points":[["인덕션 자동 연동","연동이 지원되는 나비엔 매직 인덕션과 연결하면 조리 시작에 맞춰 후드와 조명이 켜지고, 화력에 맞춰 풍량을 조절합니다. 조리 후 남은 냄새와 연기도 관리합니다.",[0,-0.37,0.5],"front"],["풍량 조절 모터","조리 중 발생하는 냄새와 유해 물질을 흡입해 주방에 오래 머무는 것을 줄여줍니다.",[0.28,0.08,0.36],"side"],["3중 필터망 · 오일컬렉터","알루미늄 3중망 필터와 STS 타공망 필터, 오일컬렉터가 조리 중 올라오는 기름을 걸러 후드 내부의 기름때를 줄여줍니다.",[0,-0.5,-0.05],"bottom"],["모던한 아일랜드 디자인","아일랜드 주방에 어울리는 스테인리스 스틸 디자인. 조리 공간 바로 위에서 연기와 냄새를 흡입합니다.",[0.5,0.15,0],"side"],["밝은 LED 조명","밝은 LED 램프로 조리 공간을 밝혀 요리하는 동안 시야를 확보해 줍니다.",[0.32,-0.5,0.28],"bottom"],["터치 조작 · 필터 세척 알림","자동모드와 자주 쓰는 기능을 터치로 조작하고, 필터 세척 알림으로 관리 시점을 확인할 수 있습니다.",[0,-0.39,0.51],"front"],["나비엔 스마트 앱","스마트 앱에서 전원·풍량·조명을 제어하고 인덕션 연동을 설정할 수 있습니다. 연결 가능한 인덕션 모델도 앱에서 확인할 수 있습니다.",[-0.28,-0.37,0.5],"front"]],"url":null}
+  {"id":"EOF-1413NT","scenes":[{"src":"scenes/EOF-1413NT-1.webp","alt":"주방에 놓인 나비엔 매직 멀티 광파 오븐"},{"src":"scenes/EOF-1413NT-2.webp","alt":"나비엔 매직 오븐에서 꺼낸 로스트 요리"}],"comingSoon":true,"category":"oven","categoryName":"멀티 광파 오븐","name":"멀티 광파 오븐","family":"NAVIEN MAGIC · MULTI OVEN","description":"에어프라이·전자레인지·오븐·그릴 등 10가지 조리 기능과 트리플 히팅, 80가지 자동요리를 담은 나비엔 매직 멀티 광파 오븐.","tags":["10가지 조리 기능","트리플 히팅","80가지 자동요리"],"color":"화이트","swatch":"#eeefeb","orbit":"30deg 75deg auto","size":"520 × 528 × 327",specs:[["용량","30L(가용용량 17L)"],["정격전압","220V / 60Hz"],["최대소비전력",[["전자레인지","1,500W"],["오븐","2,400W"],["그릴","2,400W"]]],["고주파출력","전자레인지 1,000W"],["제품사이즈",[["조리실","(W)351 X (D)351 X (H)240.5mm"],["제품 외형","(W)520 X (D)528 X (H)327mm"]]],["제품중량","19.2kg"],["구성품","오븐팬, 낮은석쇠, 높은석쇠, 오븐장갑"],["KC인증번호","SU07788-18005"],["전파인증번호","R-R-T8R-EON-CP3A"]],"points":[["10가지 조리 기능","에어프라이·전자레인지·오븐·그릴·간편식·토스트·베이킹·발효·식품건조·해동을 하나의 오븐으로 사용할 수 있습니다.",[0.39,0.1,0.5],"front"],["트리플 히팅","원적외선 빛, 컨벡션 대류 열풍, 1,000W 고주파 출력으로 겉부터 속까지 조리합니다.",[-0.09,0.02,-0.3],"front","interior"],["80가지 자동요리","메뉴를 선택하면 온도와 시간을 직접 맞추지 않아도 다양한 요리를 간편하게 조리할 수 있습니다.",[0.39,0.26,0.51],"front"],["Pull-down 도어","문을 아래로 내리는 방식으로 음식을 넣고 꺼낼 수 있습니다. 도어 열기 버튼으로 내부 구조를 살펴보세요.",[-0.1,0.34,0.52],null,"door"],["LED 가이드 라이팅 · 터치 & 다이얼","사용 중인 기능을 LED 가이드 라이팅으로 확인하고, 터치 버튼과 다이얼을 눌러 설정할 수 있습니다.",[0.39,-0.2,0.52],"front"],["스테인리스 조리실 · 히든 광파 그릴","스테인리스 소재의 내부와 히든 광파 그릴로 조리실을 닦아 관리할 수 있습니다.",[-0.09,0.34,-0.02],"cavity","interior"],["30L 조리실 · 분리형 회전접시","용량은 30L, 가용용량은 17L입니다. 회전접시를 분리해 세척하고 오븐팬과 높은·낮은 석쇠를 요리에 맞춰 활용할 수 있습니다.",[-0.09,-0.31,0.05],"front","interior"]],"url":null},
+  {id:'RAB552-09TCAC',scenes:[{"src":"scenes/RAB552-09TCAC-1.jpg","alt":"모던한 주방에 설치된 나비엔 매직 박스 3D 에어후드"},{"src":"scenes/RAB552-09TCAC-2.jpg","alt":"벽에 설치된 나비엔 매직 박스 3D 에어후드"},{"src":"scenes/RAB552-09TCAC-3.jpg","alt":"요리 중인 주방 위에서 작동하는 나비엔 매직 박스 3D 에어후드"}],category:'hood',categoryName:'3D 에어후드',name:'3D 에어후드 박스형',family:'NAVIEN MAGIC · AIR HOOD',description:'박스형 디자인의 나비엔 매직 3D 에어후드. 전면 디자인과 하부 흡입부를 다양한 각도에서 확인하세요.',tags:['3D 에어후드','박스형','스테인리스'],color:'화이트, 실버',swatch:'#b5b9bc',defaultColor:1,colors:[{name:'화이트',swatch:'#f4f4f1',materials:{'Brushed stainless | front and lower skin':[[.86,.86,.84,1],.04,.4],'Brushed stainless | side skins':[[.8,.8,.78,1],.04,.42]}},{name:'실버',swatch:'#b5b9bc'}],orbit:'-30deg 75deg auto',size:'898 × 520 × 350',specs:[["사이즈(mm)","가로너비 900"],["풍량","550/350/280/180 CMH(100Pa, 4단)<br>250/200/150(가스)"],["소음","41~55dB"],["색상","화이트, 실버"],["타입","3D에어후드"],["사이즈(가로너비)","900mm"],["운전 단수","전기 4단, 가스 3단"],["주요 기능","저소음모터(BLDC), 3D에어커튼, 전기레인지 연동, 가스레인지 연동"]],source:'https://www.kdnavien.co.kr/upload/products/product-doc/20250918100337238.pdf',featureSource:'https://www.navienhouse.com/products/G2000030029',points:[["3D 에어커튼 · 무빙 블레이드","요리할 때 발생하는 연기와 냄새, 유해 물질의 확산을 줄이는 에어커튼. 전기·가스레인지에 맞춰 바람 방향과 풍량을 달리합니다.",[-0.28,-0.48,0.33],"bottom"],["저소음 BLDC 모터","본체 내부의 BLDC 모터로 조리 중 발생하는 미세먼지와 유해 물질을 배출합니다.",[0.12,0.49,-0.12],"front-top"],["자동운전 · 레인지 연동","조리 시작에 맞춰 작동하고 풍량을 자동 조절합니다. 조리 후에는 잔여 유해 물질 배출을 위해 연장 운전한 뒤 종료합니다. 기성 전기레인지는 별매 연동키트가 필요합니다.",[0,-0.03,0.51],"front"],["터치 디스플레이 · LED 조명","경사진 패널의 터치 버튼으로 손쉽게 조작하고, LED 조명으로 조리 공간을 밝힐 수 있습니다.",[0.32,-0.48,0.34],"front"],["분리·세척하는 스테인리스 필터","손잡이로 필터를 분리해 청소할 수 있습니다. 고온에 강한 금속 소재로 식기세척기를 이용한 관리도 가능합니다.",[-0.05,-0.5,-0.08],"bottom"],["필터 청소 알림 · 오일 콜렉터","필터 청소 시점을 디스플레이로 알려줍니다. 오일 콜렉터는 흡입한 기름이 떨어지는 것을 막고 청소 시점 확인을 돕습니다.",[0.28,-0.5,-0.18],"bottom"],["역류방지 전동댐퍼","배기 경로 내부의 전동댐퍼가 외부의 불쾌한 냄새와 공기, 소음을 차단하도록 설계했습니다.",[0,0.5,-0.12],"rear-top"]],url:'https://www.navienhouse.com/products/G2000030029'},
+  {"id":"RGI350-03TAAC","scenes":[{"src":"scenes/RGI350-03TAAC-1.webp","alt":"주방에 설치된 나비엔 매직 연동형 아일랜드 후드"},{"src":"scenes/RGI350-03TAAC-2.webp","alt":"아일랜드 후드가 설치된 주방에서 여유롭게 요리하는 모습"}],"comingSoon":true,"category":"hood","categoryName":"아일랜드 후드","name":"연동형 아일랜드 후드","family":"NAVIEN MAGIC · ISLAND HOOD","description":"나비엔 매직 연동형 아일랜드 후드. 연동을 지원하는 나비엔 매직 인덕션과 연결해 후드와 조명을 켜고, 화력에 맞춰 풍량을 자동 조절합니다.","tags":["인덕션 자동 연동","아일랜드형","스마트 앱"],"color":"스테인리스 스틸","swatch":"#919596","orbit":"43.1deg 86.5deg auto","size":"360 × 360 × 750",specs:[["풍량(CMH)","450 / 400 / 290 (100Pa, 3단, 320)"],["소음(dB)","51 / 50 / 48"],["사이즈 (W x D x H, mm)","360 x 360 x 750"],["중량(Kg)","16kg"],["덕트 연결구(Φ)","125"],["전원","220V, 60Hz"],["소비전력(W)","102W"],["스위치","3단 터치 스위치"],["필터","알루미늄 3중망 필터 + STS 타공망 필터"],["소재","스테인리스 스틸"],["조명","LED 램프"],["팬","AC 팬"]],"points":[["인덕션 자동 연동","연동이 지원되는 나비엔 매직 인덕션과 연결하면 조리 시작에 맞춰 후드와 조명이 켜지고, 화력에 맞춰 풍량을 조절합니다. 조리 후 남은 냄새와 연기도 관리합니다.",[0,-0.37,0.5],"front"],["풍량 조절 모터","본체 내부의 모터가 조리 중 발생하는 냄새와 유해 물질을 흡입합니다.",[0.28,0.08,0.36],"side"],["3중 필터망 · 오일컬렉터","알루미늄 3중망 필터와 STS 타공망 필터, 오일컬렉터가 조리 중 올라오는 기름을 걸러 후드 내부의 기름때를 줄여줍니다.",[0,-0.5,-0.05],"bottom"],["모던한 아일랜드 디자인","아일랜드 주방에 어울리는 스테인리스 스틸 디자인. 조리 공간 바로 위에서 연기와 냄새를 흡입합니다.",[0.5,0.15,0],"side"],["밝은 LED 조명","밝은 LED 램프로 조리 공간을 밝혀 요리하는 동안 시야를 확보해 줍니다.",[0.32,-0.5,0.28],"bottom"],["터치 조작 · 필터 세척 알림","자동모드와 자주 쓰는 기능을 터치로 조작하고, 필터 세척 알림으로 관리 시점을 확인할 수 있습니다.",[0,-0.39,0.51],"front"],["나비엔 스마트 앱","스마트 앱에서 전원·풍량·조명을 제어하고 인덕션 연동을 설정할 수 있습니다. 연결 가능한 인덕션 모델도 앱에서 확인할 수 있습니다.",[-0.28,-0.37,0.5],"front"]],"url":null}
 ];
 const icons={door:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16M14.5 12h1"/>',bulb:'<path d="M9 18h6M9 21h6M8 13a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3ZM12 1V0M4 4 2 2M20 4l2-2M3 10H1M23 10h-2"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',cube:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V8M12 13v10M7.5 5.5l9 5"/>',front:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M10 18h4"/>',side:'<path d="M7 3h8l3 3v15H7V3Zm8 0v4h3"/>',back:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 10h6M9 13h6M9 16h6"/>',layers:'<path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/>',ruler:'<path d="m3 16 13-13 5 5L8 21l-5-5Zm10-10 2 2m-5 1 2 2m-5 1 2 2m-5 1 2 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',rotate:'<path d="M3 10a9 9 0 0 1 16-5l2 3M21 3v5h-5M21 14a9 9 0 0 1-16 5l-2-3M3 21v-5h5"/>',reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 8"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.2"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',external:'<path d="M14 3h7v7M21 3l-11 11M10 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
 function decorate(root=document){root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));}
+icons.power='<path d="M12 2v10M6 5a9 9 0 1 0 12 0"/>';
 decorate();
 const mv=$('#viewer');
 let pointCaptionFrame;
@@ -19,6 +21,7 @@ const lightTextureCache=new Map();
 const lightStates=new Map();
 let lightControls=null;
 let lightRig=null;
+let rabPower=null;
 let ovenDoor=null,ovenOpen=false;
 let colorIndex=0,colorBase=null;
 let toastTimer,dimensionFrame;
@@ -39,6 +42,7 @@ function selectProduct(id,initial=false){
   selected=PRODUCTS.find(p=>p.id===id);const p=selected;
   loadSerial++;loaded=false;modelSize=null;modelCenter=null;selectedPoint=-1;
   if(lightRig){lightRig.dispose();lightRig=null;}
+  if(rabPower){rabPower.dispose();rabPower=null;}
   if(ovenDoor){ovenDoor.dispose();ovenDoor=null;}
   colorIndex=p.defaultColor||0;colorBase=null;
   lightControls=null;
@@ -101,7 +105,7 @@ function renderFsSide(){
   const colors=p.colors?`<div class="fs-panel fs-colors" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="fs-color" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:'';
   const control=(id,ic,label,status)=>`<div class="fs-panel"><button id="${id}" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon(ic)}</span><span class="fs-control-label">${label}</span><b>${status}</b></button></div>`;
   const side=$('#fs-side');
-  side.innerHTML=colors+(p.category==='oven'?control('fs-door','door','도어 열기','닫힘'):p.category==='hood'?control('fs-light','bulb','조명 켜기','OFF'):'');
+  side.innerHTML=colors+(p.category==='oven'?control('fs-door','door','도어 열기','닫힘'):p.category==='hood'?control('fs-light',p.id==='RAB552-09TCAC'?'power':'bulb',p.id==='RAB552-09TCAC'?'전원 켜기':'조명 켜기','OFF'):'');
   side.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
   const door=$('#fs-door'),light=$('#fs-light');
   if(door)door.onclick=toggleOvenDoor;if(light)light.onclick=toggleTaskLights;
@@ -127,18 +131,22 @@ function updateOvenHotspots(){
   mv.querySelectorAll('[data-oven-part]').forEach(button=>{
     if(button.dataset.ovenPart==='interior')button.hidden=ovenDoor.progress<.25;
     if(button.dataset.ovenPart==='door'){
-      const position=pointPosition(Number(button.dataset.pointIndex));
-      const transformed=ovenDoor.transformDoorPoint(position).join(' ');button.dataset.position=transformed;
-      mv.updateHotspot({name:button.slot,position:transformed});
+      const index=Number(button.dataset.pointIndex),position=pointPosition(index);
+      const transformed=(pointAnchors[index]?.object?position:ovenDoor.transformDoorPoint(position)).join(' '),normal=pointNormal(index).join(' ');
+      button.dataset.position=transformed;button.dataset.normal=normal;
+      mv.updateHotspot({name:button.slot,position:transformed,normal});
     }
   });
   schedulePointCaption();
 }
 function updateLightButton(){
   const on=lightStates.get(selected.id)||false;
-  setFsControl($('#fs-light'),on,!loaded||!lightControls,on?'조명 끄기':'조명 켜기',on?'ON':'OFF');
+  const noun=selected.id==='RAB552-09TCAC'?'전원':'조명',label=`${noun} ${on?'끄기':'켜기'}`;
+  const shown=on&&loaded&&!!lightControls;
+  $('.stage').classList.toggle('has-task-light',shown);$('#viewer-wrap').classList.toggle('has-task-light',shown);
+  setFsControl($('#fs-light'),on,!loaded||!lightControls,label,on?'ON':'OFF');
   const button=$('#light-toggle');if(!button)return;
-  updatePressed('light-toggle',on);$('#light-label').textContent=on?'조명 끄기':'조명 켜기';$('#light-status').textContent=on?'ON':'OFF';
+  updatePressed('light-toggle',on);$('#light-label').textContent=label;$('#light-status').textContent=on?'ON':'OFF';
   button.disabled=!loaded||!lightControls;
   const lightView=$('#light-view');if(lightView){lightView.hidden=!on;lightView.disabled=button.disabled;}
 }
@@ -147,9 +155,7 @@ async function prepareTaskLights(){
   const serial=loadSerial,productId=selected.id,materials=mv.model.materials;
   try{
     if(productId==='RAB552-09TCAC'){
-      const material=materials.find(m=>m.name==='Frosted task light diffuser');
-      if(!material)throw new Error('Task light diffuser not found');
-      lightControls={material};
+      rabPower=new window.NavienRabPower(mv);lightControls={power:rabPower};
     }else{
       // RGI's lights are baked into its bottom texture. Use a mask so only the
       // two lamp strips emit light, and preserve the filter and steel finish.
@@ -188,11 +194,14 @@ async function prepareTaskLights(){
 }
 function applyTaskLights(on){
   if(!lightControls)return;
-  const {material,offTexture,onTexture}=lightControls;
-  if(offTexture)material.pbrMetallicRoughness.baseColorTexture.setTexture(on?onTexture:offTexture);
-  else material.pbrMetallicRoughness.setBaseColorFactor(on?[1,.93,.76,1]:[.55,.57,.58,1]);
-  material.setEmissiveFactor(on?[1,.83,.56]:[0,0,0]);
-  material.setEmissiveStrength(on?2.5:0);
+  const {material,offTexture,onTexture,power}=lightControls;
+  power?.setEnabled(on);
+  if(material){
+    if(offTexture)material.pbrMetallicRoughness.baseColorTexture.setTexture(on?onTexture:offTexture);
+    else material.pbrMetallicRoughness.setBaseColorFactor(on?[1,.93,.76,1]:[.55,.57,.58,1]);
+    material.setEmissiveFactor(on?[1,.83,.56]:[0,0,0]);
+    material.setEmissiveStrength(on?2.5:0);
+  }
   lightRig?.setEnabled(on);
   lightStates.set(selected.id,on);updateLightButton();
 }
@@ -201,53 +210,89 @@ function toggleTaskLights(){
   applyTaskLights(!lightStates.get(selected.id));hidePointCaption();
 
 }
-// 포인트 좌표는 모델 외곽 상자 기준 비율이라, 그대로 두면 기울어지거나 들어간 면에서 공중에 뜬다.
-// 모델을 불러온 직후(오븐 도어가 닫힌 상태) 실제 제품 표면을 찾아 그 위에 포인트를 붙이고,
-// 그 면의 바깥 방향을 hotspot normal로 쓴다. 오븐 내부 포인트는 그대로 둔다.
+// 확인 가능한 부품은 이름으로 고정한다. 전역 최근접 면을 고르면 조작부 대신 필터에 붙을 수 있다.
+// local은 해당 부품 좌표, box는 텍스처형 RGI의 외곽 상자 비율이다. 내부 모터/댐퍼는 관련 외장 위치.
+const POINT_PARTS={
+  'EOF-1413NT':[
+    {mesh:'Right side touch control fascia',local:[.23,.1705,.2289],normal:[0,0,1]},
+    {mesh:'Photo referenced stainless cavity details',material:'Brushed stainless cooking cavity',local:[-.046,.168,-.1573],normal:[0,0,1]},
+    {mesh:'Piano-black rectangular display with no lit digits',local:[0,0,.0019],normal:[0,0,1]},
+    {mesh:'Full-width satin silver handle with formed ends',local:[0,.30135,.27865],normal:[0,0,1],moving:true},
+    {mesh:'Dial | pearl white select and microwave touch face',local:[0,.0007,0],normal:[0,0,1]},
+    {mesh:'Photo referenced stainless cavity details',material:'Reflective stainless side panels',local:[-.046,.284,.04],normal:[0,-1,0]},
+    {mesh:'Glass turntable plate',local:[0,.003,0],normal:[0,1,0]}
+  ],
+  'RAB552-09TCAC':[
+    {mesh:'Left air curtain | single inclined inner vane',local:[-.405,.039,.02],normal:[0,-1,0]},
+    {mesh:'Air intake | perforated row 04',fraction:[.68,.5,1],normal:[0,.78,.63]},
+    {mesh:'Touch key | auto',local:[-.0548,.0175,.2515],normal:[0,.4226,.9063]},
+    {mesh:'Touch key | light',local:[.0733,.0175,.2515],normal:[0,.4226,.9063]},
+    {mesh:'Left filter | spring-release grip',fraction:[.5,0,.5],normal:[0,-1,0]},
+    {mesh:'Center round clear domed window',local:[0,-1,0],normal:[0,-1,0]},
+    {mesh:'Top closure',fraction:[.52,1,.22],normal:[0,1,0]}
+  ],
+  'RGI350-03TAAC':[
+    {box:[0,-.444,.5],normal:[0,0,1]},
+    {box:[.5,-.16,-.08],normal:[1,0,0]},
+    {box:[0,-.5,-.12],normal:[0,-1,0]},
+    {box:[.5,.18,.13],normal:[1,0,0]},
+    {box:[.43,-.5,0],normal:[0,-1,0]},
+    {box:[.19,-.444,.5],normal:[0,0,1]},
+    {box:[-.19,-.444,.5],normal:[0,0,1]}
+  ]
+};
 let pointAnchors=[];
 function boxPoint(v){return v.map((value,n)=>modelCenter[['x','y','z'][n]]+value*modelSize[['x','y','z'][n]]);}
 function snapPointsToSurface(){
   pointAnchors=[];
-  let tris;
+  let tris,scene,V,toTarget;
   try{
-    const scene=window.NavienThree.getScene(mv),V=window.NavienThree.Vector3,list=[];
-    scene.target.updateMatrixWorld(true);const toTarget=scene.target.matrixWorld.clone().invert();
+    scene=window.NavienThree.getScene(mv);V=window.NavienThree.Vector3;const list=[];
+    scene.target.updateMatrixWorld(true);toTarget=scene.target.matrixWorld.clone().invert();
     scene.model.traverse(o=>{
       if(!o.isMesh||!o.visible)return;
       const g=o.geometry,pos=g.attributes.position,index=g.index,m=toTarget.clone().multiply(o.matrixWorld),v=new V();
       const verts=new Float32Array(pos.count*3);for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(m);verts[i*3]=v.x;verts[i*3+1]=v.y;verts[i*3+2]=v.z;}
-      list.push({verts,index:index?index.array:null,count:index?index.count:pos.count});
+      list.push({object:o,verts,index:index?index.array:null,count:index?index.count:pos.count});
     });
     tris=list;
   }catch(error){console.warn('Point surface snapping skipped:',error.message);return;}
-  const size=[modelSize.x,modelSize.y,modelSize.z];
-  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const key=s=>(s||'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+  const matches=(object,spec)=>{
+    let named=!spec.mesh;
+    for(let node=object;node&&!named;node=node.parent)named=key(node.name)===key(spec.mesh)||key(node.userData?.name)===key(spec.mesh);
+    return named&&(!spec.material||key(object.material?.name)===key(spec.material));
+  };
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   selected.points.forEach((point,i)=>{
-    if(point[4]==='interior')return;
-    // 1) 설계 위치가 놓인 외곽 상자 면 바깥에서 안쪽으로 광선을 쏘아 처음 닿는 표면(정면의 패널·디스플레이 등).
-    // 2) 광선이 설계 위치에서 너무 멀리 가서 닿으면(아래가 뚫린 후드의 안쪽 벽 등) 설계 위치에서 가장 가까운 표면.
-    const v=point[2],target=boxPoint(v),outward=v.map((x,k)=>x*size[k]);
-    const axis=[0,1,2].reduce((m,n)=>Math.abs(v[n])>Math.abs(v[m])?n:m,0),sign=Math.sign(v[axis])||1;
-    const origin=[...target];origin[axis]=modelCenter[['x','y','z'][axis]]+sign*(size[axis]/2+.05);
-    const dir=[0,0,0];dir[axis]=-sign;
-    let hit=Infinity,hitNormal=null,near=Infinity,nearPoint=null,nearNormal=null;
-    for(const {verts,index,count} of tris)for(let t=0;t<count;t+=3){
-      const ia=(index?index[t]:t)*3,ib=(index?index[t+1]:t+1)*3,ic=(index?index[t+2]:t+2)*3;
-      const a=[verts[ia],verts[ia+1],verts[ia+2]],b=[verts[ib],verts[ib+1],verts[ib+2]],c=[verts[ic],verts[ic+1],verts[ic+2]];
-      const e1=sub(b,a),e2=sub(c,a),p=cross(dir,e2),det=dot(e1,p);
-      if(Math.abs(det)>1e-12){
-        const s=sub(origin,a),u=dot(s,p)/det;
-        if(u>=0&&u<=1){const q=cross(s,e1),w=dot(dir,q)/det;if(w>=0&&u+w<=1){const dist=dot(e2,q)/det;if(dist>1e-5&&dist<hit){hit=dist;hitNormal=cross(e1,e2);}}}
+    const spec=POINT_PARTS[selected.id]?.[i];
+    if(!spec)return;
+    const candidates=tris.filter(tri=>matches(tri.object,spec));
+    if(!candidates.length){console.warn(`Point part not found: ${selected.id} #${i+1} ${spec.mesh}`);return;}
+    let near=Infinity,position=null,object=null;
+    for(const tri of candidates){
+      const {object:mesh,verts,index,count}=tri;
+      let target=boxPoint(spec.box||point[2]);
+      if(spec.local||spec.fraction){
+        let local=spec.local;
+        if(!local){mesh.geometry.computeBoundingBox();const b=mesh.geometry.boundingBox;local=spec.fraction.map((f,k)=>b.min[['x','y','z'][k]]+f*(b.max[['x','y','z'][k]]-b.min[['x','y','z'][k]]));}
+        target=new V(...local).applyMatrix4(mesh.matrixWorld).applyMatrix4(toTarget).toArray();
       }
-      const cp=closestOnTriangle(target,a,b,c,sub,dot),d=sub(target,cp),dist=dot(d,d);
-      if(dist<near){near=dist;nearPoint=cp;nearNormal=cross(e1,e2);}
+      for(let t=0;t<count;t+=3){
+        const ia=(index?index[t]:t)*3,ib=(index?index[t+1]:t+1)*3,ic=(index?index[t+2]:t+2)*3;
+        const a=[verts[ia],verts[ia+1],verts[ia+2]],b=[verts[ib],verts[ib+1],verts[ib+2]],c=[verts[ic],verts[ic+1],verts[ic+2]];
+        const cp=closestOnTriangle(target,a,b,c,sub,dot),d=sub(target,cp),dist=dot(d,d);
+        if(dist<near){near=dist;position=cp;object=mesh;}
+      }
     }
-    const hitPoint=hitNormal&&origin.map((x,k)=>x+dir[k]*hit),useHit=hitPoint&&Math.abs(hitPoint[axis]-target[axis])<=size[axis]*.25;
-    const position=useHit?hitPoint:nearPoint,normal=useHit?hitNormal:nearNormal;
     if(!position)return;
-    const length=Math.hypot(...normal);if(!length)return;
-    let n=normal.map(x=>x/length);if(dot(n,outward)<0)n=n.map(x=>-x);
-    pointAnchors[i]={position,normal:n};
+    const anchor={position,normal:spec.normal,part:spec.mesh||'textured product surface'};
+    if(spec.moving){
+      anchor.object=object;anchor.target=scene.target;
+      anchor.localPosition=object.worldToLocal(scene.target.localToWorld(new V(...position))).toArray();
+      anchor.localNormal=new V(...spec.normal).transformDirection(scene.target.matrixWorld).transformDirection(object.matrixWorld.clone().invert()).toArray();
+    }
+    pointAnchors[i]=anchor;
   });
 }
 // 삼각형 abc 위에서 점 p에 가장 가까운 점 (Ericson, Real-Time Collision Detection 5.1.5).
@@ -262,13 +307,27 @@ function closestOnTriangle(p,a,b,c,sub,dot){
   const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0){const w=(d4-d3)/((d4-d3)+(d5-d6));return [b[0]+(c[0]-b[0])*w,b[1]+(c[1]-b[1])*w,b[2]+(c[2]-b[2])*w];}
   const denom=1/(va+vb+vc);return at(vb*denom,vc*denom);
 }
-function pointPosition(i){return pointAnchors[i]?.position||boxPoint(selected.points[i][2]);}
+function pointPosition(i){
+  const anchor=pointAnchors[i];
+  if(anchor?.object){
+    anchor.object.updateWorldMatrix(true,false);
+    const v=new window.NavienThree.Vector3(...anchor.localPosition);
+    return anchor.target.worldToLocal(anchor.object.localToWorld(v)).toArray();
+  }
+  return anchor?.position||boxPoint(selected.points[i][2]);
+}
+function pointNormal(i){
+  const anchor=pointAnchors[i];
+  if(anchor?.object)return new window.NavienThree.Vector3(...anchor.localNormal).transformDirection(anchor.object.matrixWorld).transformDirection(anchor.target.matrixWorld.clone().invert()).toArray();
+  return anchor?.normal||selected.points[i][2].map(Math.sign);
+}
 function buildHotspots(){
   mv.querySelectorAll('button,[slot^="hotspot-"]').forEach(e=>e.remove());
   if(!loaded)return;
   if(showPoints&&!showDimensions)selected.points.forEach((point,i)=>{
     const b=document.createElement('button');b.className='hotspot';b.textContent=i+1;b.slot=`hotspot-point-${i}`;b.dataset.position=pointPosition(i).join(' ');b.dataset.normal=(pointAnchors[i]?.normal||point[2].map(v=>Math.sign(v))).join(' ');b.dataset.visibilityAttribute='visible';b.setAttribute('aria-label',point[0]);b.setAttribute('aria-controls','point-caption');b.setAttribute('aria-expanded','false');b.onclick=()=>focusPoint(i);mv.append(b);
-    if(selected.id==='EOF-1413NT'&&point[4]){b.dataset.ovenPart=point[4];b.dataset.pointIndex=i;if(point[4]==='interior')b.dataset.normal='0 0 1';}
+    b.dataset.anchorPart=pointAnchors[i]?.part||'';b.dataset.normal=pointNormal(i).join(' ');
+    if(selected.id==='EOF-1413NT'&&point[4]){b.dataset.ovenPart=point[4];b.dataset.pointIndex=i;}
   });
   updateOvenHotspots();
   if(showDimensions){
@@ -331,7 +390,7 @@ function drawDimensions(){
 function modelMeasurements(){return selected.size?selected.size.split('×').map(v=>Number(v.trim())):modelSize?['x','z','y'].map(k=>Math.round(modelSize[k]*1000)):null;}
 function setView(view){
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
-  const views={front:'0deg 90deg auto',side:'90deg 90deg auto',back:'180deg 90deg auto',bottom:'0deg 175deg auto'};
+  const views={front:'0deg 90deg auto',side:'90deg 90deg auto',back:'180deg 90deg auto',bottom:'0deg 175deg auto','front-top':'0deg 55deg auto','rear-top':'180deg 45deg auto',cavity:'0deg 105deg auto'};
   lightRig?.showContext(view!=='bottom');
   mv.cameraTarget='auto auto auto';mv.cameraOrbit=views[view]||selected.orbit;
   $$('.toolbar [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
@@ -353,7 +412,7 @@ function renderDetails(){
     content.innerHTML=`<h3 class="section-label">제품 스펙</h3><table class="spec-table"><caption class="sr-only">${p.id} 모델 스펙</caption><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${cell(v)}</td></tr>`).join('')}</tbody></table>`;return;
   }
   const measure=selected.id==='RGI350-03TAAC'?null:modelMeasurements();
-  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>LED 조명</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('bulb')}</span><span id="light-label">조명 켜기</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
+  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>${p.id==='RAB552-09TCAC'?'전원 · AUTO LED · 조명':'LED 조명'}</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon(p.id==='RAB552-09TCAC'?'power':'bulb')}</span><span id="light-label">${p.id==='RAB552-09TCAC'?'전원 켜기':'조명 켜기'}</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
   $$('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
   const doorButton=$('#door-toggle');if(doorButton){doorButton.onclick=toggleOvenDoor;updateDoorButton();}
   const lightButton=$('#light-toggle');if(lightButton){lightButton.onclick=toggleTaskLights;$('#light-view').onclick=()=>lightRig?.zoomToLight();updateLightButton();}
