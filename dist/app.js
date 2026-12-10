@@ -105,7 +105,7 @@ function renderFsSide(){
   const colors=p.colors?`<div class="fs-panel fs-colors" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="fs-color" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:'';
   const control=(id,ic,label,status)=>`<div class="fs-panel"><button id="${id}" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon(ic)}</span><span class="fs-control-label">${label}</span><b>${status}</b></button></div>`;
   const side=$('#fs-side');
-  side.innerHTML=colors+(p.category==='oven'?control('fs-door','door','도어 열기','닫힘'):p.category==='hood'?control('fs-light',p.id==='RAB552-09TCAC'?'power':'bulb',p.id==='RAB552-09TCAC'?'전원 켜기':'조명 켜기','OFF'):'');
+  side.innerHTML=colors+(p.category==='oven'?control('fs-door','door','도어 열기','닫힘'):p.category==='hood'?control('fs-light','power','전원 켜기','OFF'):'');
   side.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
   const door=$('#fs-door'),light=$('#fs-light');
   if(door)door.onclick=toggleOvenDoor;if(light)light.onclick=toggleTaskLights;
@@ -141,7 +141,7 @@ function updateOvenHotspots(){
 }
 function updateLightButton(){
   const on=lightStates.get(selected.id)||false;
-  const noun=selected.id==='RAB552-09TCAC'?'전원':'조명',label=`${noun} ${on?'끄기':'켜기'}`;
+  const noun='전원',label=`${noun} ${on?'끄기':'켜기'}`;
   const shown=on&&loaded&&!!lightControls;
   $('.stage').classList.toggle('has-task-light',shown);$('#viewer-wrap').classList.toggle('has-task-light',shown);
   setFsControl($('#fs-light'),on,!loaded||!lightControls,label,on?'ON':'OFF');
@@ -180,7 +180,13 @@ async function prepareTaskLights(){
       }
       if(serial!==loadSerial)return;
       material.emissiveTexture.setTexture(textures.emissionTexture);
-      lightControls={material,offTexture:textures.offTexture,onTexture:textures.onTexture};
+      // The front panel is printed on the front texture (material 0). Its lit labels and the
+      // "On" ring live in a separate emission texture, so the printed panel stays untouched.
+      const panel=materials[0];
+      if(!textures.panelTexture)textures.panelTexture=await mv.createTexture(drawRgiPanel());
+      if(serial!==loadSerial)return;
+      panel.emissiveTexture.setTexture(textures.panelTexture);
+      lightControls={material,offTexture:textures.offTexture,onTexture:textures.onTexture,panel};
     }
     if(serial!==loadSerial)return;
     lightRig=new window.NavienLightRig(mv,productId,modelSize,modelCenter);
@@ -192,10 +198,30 @@ async function prepareTaskLights(){
     console.warn('LED preview could not be prepared:',error.message||error);
   }
 }
+// RGI front texture (2048px, stored upside down): the black panel spans x 510-1541,
+// y 114-256 and its ring is centred at (1028,164). One pixel is 2.03x taller than wide on
+// the model, so drawing uses world-proportional units (1 unit = 1 horizontal pixel).
+function drawRgiPanel(){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=2048;
+  const ctx=canvas.getContext('2d'),aspect=7.139/3.52;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,2048,2048);
+  ctx.translate(1028,164);ctx.scale(1,-1/aspect);
+  ctx.strokeStyle='rgba(205,232,255,.3)';ctx.lineWidth=11;ctx.beginPath();ctx.arc(0,0,68,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='#f4f8ff';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,0,68,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#f4f8ff';ctx.textAlign='center';ctx.textBaseline='middle';
+  // Segment-display style "On": a full 0 and a lower-case n.
+  ctx.strokeStyle='#f4f8ff';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.roundRect(-31,-25,25,50,4);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(7,25);ctx.lineTo(7,2);ctx.lineTo(31,2);ctx.lineTo(31,25);ctx.stroke();
+  ctx.fillStyle='#d9dee4';ctx.font='500 24px "Pretendard","Malgun Gothic",sans-serif';
+  [['자동',-385],['조명',-268],['정지',-150],['풍량',150],['타이머',270],['필터',392]].forEach(([text,x])=>ctx.fillText(text,x,0));
+  return canvas.toDataURL('image/png');
+}
 function applyTaskLights(on){
   if(!lightControls)return;
   const {material,offTexture,onTexture,power}=lightControls;
   power?.setEnabled(on);
+  if(lightControls.panel){lightControls.panel.setEmissiveFactor(on?[1,1,1]:[0,0,0]);lightControls.panel.setEmissiveStrength?.(on?1.6:0);}
   if(material){
     if(offTexture)material.pbrMetallicRoughness.baseColorTexture.setTexture(on?onTexture:offTexture);
     else material.pbrMetallicRoughness.setBaseColorFactor(on?[1,.93,.76,1]:[.55,.57,.58,1]);
@@ -412,7 +438,7 @@ function renderDetails(){
     content.innerHTML=`<h3 class="section-label">제품 스펙</h3><table class="spec-table"><caption class="sr-only">${p.id} 모델 스펙</caption><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${cell(v)}</td></tr>`).join('')}</tbody></table>`;return;
   }
   const measure=selected.id==='RGI350-03TAAC'?null:modelMeasurements();
-  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>${p.id==='RAB552-09TCAC'?'전원 · AUTO LED · 조명':'LED 조명'}</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon(p.id==='RAB552-09TCAC'?'power':'bulb')}</span><span id="light-label">${p.id==='RAB552-09TCAC'?'전원 켜기':'조명 켜기'}</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
+  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>${p.id==='RAB552-09TCAC'?'전원 · AUTO LED · 조명':'전원 · 조작부 · LED 조명'}</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('power')}</span><span id="light-label">${'전원 켜기'}</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
   $$('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
   const doorButton=$('#door-toggle');if(doorButton){doorButton.onclick=toggleOvenDoor;updateDoorButton();}
   const lightButton=$('#light-toggle');if(lightButton){lightButton.onclick=toggleTaskLights;$('#light-view').onclick=()=>lightRig?.zoomToLight();updateLightButton();}
