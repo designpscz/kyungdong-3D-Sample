@@ -12,14 +12,13 @@ window.NavienLightRig=class {
     this.root.visible=false;this.scene.target.add(this.root);
     this.resources=[];this.shown=false;this.enabled=false;
     const rab=productId==='RAB552-09TCAC';
-    const lamp=rab?window.NavienRabPower.lamp:null;
-    const lampY=rab?lamp.y:minY-h*.003,lampZ=rab?lamp.z:c.z;
-    const lampPositions=rab?[lamp.x]:[-1,1].map(sign=>c.x+sign*w*.43);
-    const spreadX=this.gap*(rab?.85:.58),spreadZ=this.gap*(rab?.5:.58);
-    const sourceRadius=new T.Vector3(rab?lamp.width/(2*spreadX):.05,0,rab?lamp.depth/(2*spreadZ):.05);
-    const lightColor=rab?new T.Vector3(.97,.985,1):new T.Vector3(1,.95,.84);
-    const geometry=this.makeCone(T,sourceRadius.x,sourceRadius.z);this.resources.push(geometry);
-    for(const lampX of lampPositions){
+    // RAB lamps are strips of known size; RGI has two point-like lamps at its sides.
+    const lamps=rab?window.NavienRabPower.lamps:[-1,1].map(sign=>({x:c.x+sign*w*.43,y:minY-h*.003,z:c.z}));
+    const lightColor=new T.Vector3(...(rab?window.NavienRabPower.lightColor:[1,.95,.84]));
+    for(const lamp of lamps){
+      const spreadX=rab?Math.max(this.gap*.85,lamp.width*.75):this.gap*.58,spreadZ=this.gap*(rab?.5:.58);
+      const sourceRadius=new T.Vector3(rab?lamp.width/(2*spreadX):.05,0,rab?lamp.depth/(2*spreadZ):.05);
+      const geometry=this.makeCone(T,sourceRadius.x,sourceRadius.z);this.resources.push(geometry);
       const camera=new T.Vector3();
       const material=new T.ShaderMaterial({
         uniforms:{localCamera:{value:camera},lightColor:{value:lightColor},sourceRadius:{value:sourceRadius}},
@@ -58,12 +57,12 @@ window.NavienLightRig=class {
           }`
       });
       const beam=new T.Mesh(geometry,material);
-      beam.position.set(lampX,lampY,lampZ);
+      beam.position.set(lamp.x,lamp.y,lamp.z);
       beam.scale.set(spreadX,this.gap,spreadZ);
       beam.userData.noHit=true;
       beam.onBeforeRender=(renderer,scene,cameraObject)=>{cameraObject.getWorldPosition(camera);beam.worldToLocal(camera);};
       this.root.add(beam);this.resources.push(material);
-      const poolGeometry=new T.PlaneGeometry(this.gap*(rab?1.7:1.2),this.gap*(rab?1:1.2));
+      const poolGeometry=new T.PlaneGeometry(rab?spreadX*2:this.gap*1.2,rab?spreadZ*2:this.gap*1.2);
       const poolMaterial=new T.ShaderMaterial({
         uniforms:{lightColor:{value:lightColor}},
         transparent:true,depthWrite:false,side:2,toneMapped:false,
@@ -71,7 +70,7 @@ window.NavienLightRig=class {
         fragmentShader:'uniform vec3 lightColor;varying vec2 lightUV; void main(){float r=length((lightUV-.5)*2.0);float alpha=exp(-r*r*5.0)*(1.0-smoothstep(.55,1.0,r))*.21;if(alpha<.002)discard;gl_FragColor=vec4(lightColor,alpha);}'
       });
       const pool=new T.Mesh(poolGeometry,poolMaterial);pool.rotation.x=-Math.PI/2;
-      pool.position.set(beam.position.x,lampY-this.gap,lampZ);pool.userData.noHit=true;
+      pool.position.set(lamp.x,lamp.y-this.gap,lamp.z);pool.userData.noHit=true;
       this.root.add(pool);this.resources.push(poolGeometry,poolMaterial);
     }
   }
