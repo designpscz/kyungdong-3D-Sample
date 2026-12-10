@@ -180,13 +180,13 @@ async function prepareTaskLights(){
       }
       if(serial!==loadSerial)return;
       material.emissiveTexture.setTexture(textures.emissionTexture);
-      // The front panel is printed on the front texture (material 0). Its lit labels and the
-      // "On" ring live in a separate emission texture, so the printed panel stays untouched.
+      // The front panel is printed on the front texture (material 0). Its key labels and the
+      // "On" ring live in separate emission textures (power off / on), so the print stays untouched.
       const panel=materials[0];
-      if(!textures.panelTexture)textures.panelTexture=await mv.createTexture(drawRgiPanel());
+      if(!textures.panelOff)[textures.panelOff,textures.panelOn]=await Promise.all([false,true].map(on=>mv.createTexture(drawRgiPanel(on))));
       if(serial!==loadSerial)return;
-      panel.emissiveTexture.setTexture(textures.panelTexture);
-      lightControls={material,offTexture:textures.offTexture,onTexture:textures.onTexture,panel};
+      panel.setEmissiveFactor([1,1,1]);panel.setEmissiveStrength?.(1.6);
+      lightControls={material,offTexture:textures.offTexture,onTexture:textures.onTexture,panel:{material:panel,off:textures.panelOff,on:textures.panelOn}};
     }
     if(serial!==loadSerial)return;
     lightRig=new window.NavienLightRig(mv,productId,modelSize,modelCenter);
@@ -201,27 +201,28 @@ async function prepareTaskLights(){
 // RGI front texture (2048px, stored upside down): the black panel spans x 510-1541,
 // y 114-256 and its ring is centred at (1028,164). One pixel is 2.03x taller than wide on
 // the model, so drawing uses world-proportional units (1 unit = 1 horizontal pixel).
-function drawRgiPanel(){
+// Power off: every key label is faint unlit print. Power on: the light key and the "On" ring light up.
+function drawRgiPanel(on){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=2048;
   const ctx=canvas.getContext('2d'),aspect=7.139/3.52;
   ctx.fillStyle='#000';ctx.fillRect(0,0,2048,2048);
   ctx.translate(1028,164);ctx.scale(1,-1/aspect);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='500 24px "Pretendard","Malgun Gothic",sans-serif';
+  [['자동',-385],['조명',-268],['정지',-150],['풍량',150],['타이머',270],['필터',392]].forEach(([text,x])=>{ctx.fillStyle=on&&text==='조명'?'#eef3f8':'#2f3337';ctx.fillText(text,x,0);});
+  if(!on)return canvas.toDataURL('image/png');
   ctx.strokeStyle='rgba(205,232,255,.3)';ctx.lineWidth=11;ctx.beginPath();ctx.arc(0,0,68,0,Math.PI*2);ctx.stroke();
   ctx.strokeStyle='#f4f8ff';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,0,68,0,Math.PI*2);ctx.stroke();
-  ctx.fillStyle='#f4f8ff';ctx.textAlign='center';ctx.textBaseline='middle';
   // Segment-display style "On": a full 0 and a lower-case n.
   ctx.strokeStyle='#f4f8ff';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
   ctx.beginPath();ctx.roundRect(-31,-25,25,50,4);ctx.stroke();
   ctx.beginPath();ctx.moveTo(7,25);ctx.lineTo(7,2);ctx.lineTo(31,2);ctx.lineTo(31,25);ctx.stroke();
-  ctx.fillStyle='#d9dee4';ctx.font='500 24px "Pretendard","Malgun Gothic",sans-serif';
-  [['자동',-385],['조명',-268],['정지',-150],['풍량',150],['타이머',270],['필터',392]].forEach(([text,x])=>ctx.fillText(text,x,0));
   return canvas.toDataURL('image/png');
 }
 function applyTaskLights(on){
   if(!lightControls)return;
   const {material,offTexture,onTexture,power}=lightControls;
   power?.setEnabled(on);
-  if(lightControls.panel){lightControls.panel.setEmissiveFactor(on?[1,1,1]:[0,0,0]);lightControls.panel.setEmissiveStrength?.(on?1.6:0);}
+  const panel=lightControls.panel;if(panel)panel.material.emissiveTexture.setTexture(on?panel.on:panel.off);
   if(material){
     if(offTexture)material.pbrMetallicRoughness.baseColorTexture.setTexture(on?onTexture:offTexture);
     else material.pbrMetallicRoughness.setBaseColorFactor(on?[1,.93,.76,1]:[.55,.57,.58,1]);
