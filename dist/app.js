@@ -2,45 +2,57 @@
    sourced separately; dimensions calculated from 3D models are labelled as such. */
 const asset = name => window.__ASSETS?.[name] || `assets/${name}`;
 const PRODUCTS = [
-  {id:'EOF-1413NT',category:'oven',categoryName:'전기오븐',name:'전기오븐',family:'NAVIEN MAGIC · OVEN',description:'닫힌 도어 상태의 전기오븐. 전면 도어부터 조작부, 측면까지 제품의 외관을 입체적으로 살펴보세요.',tags:['전기오븐','닫힌 도어','360° 보기'],color:'모델 기본 색상',swatch:'#414445',orbit:'30deg 75deg auto',points:[['전면 도어','도어의 형태와 전면 디자인을 확인하세요.',[0,.02,.5]],['조작부','디스플레이와 버튼의 배치를 살펴보세요.',[.39,.1,.5]],['도어 손잡이','손잡이의 위치와 디자인을 확인하세요.',[-.1,.34,.52]],['측면 디자인','제품의 깊이와 측면 마감을 살펴보세요.',[.5,.04,0]]],url:'https://www.navienhouse.com/'},
-  {id:'RAB552-09TCAC',category:'hood',categoryName:'3D 에어후드',name:'3D 에어후드 박스형',family:'NAVIEN MAGIC · AIR HOOD',description:'박스형 디자인의 나비엔 매직 3D 에어후드. 전면 디자인과 하부 흡입부를 다양한 각도에서 확인하세요.',tags:['3D 에어후드','박스형','스테인리스'],color:'스테인리스 · 블랙',swatch:'#919596',orbit:'-30deg 75deg auto',size:'898 × 520 × 350',specs:[['제품 유형','3D 에어후드 박스형'],['크기 (W×D×H)','898 × 520 × 350 mm'],['소재','스테인리스 스틸'],['조작 방식','터치식 스위치 (6 Key)'],['조명','LED 램프'],['정격 전원','단상 220V, 60Hz']],source:'https://www.kdnavien.co.kr/upload/products/product-doc/20250918100337238.pdf',points:[['전면 조작부','후드 전면의 터치 조작부를 살펴보세요.',[.15,.08,.5]],['흡입부와 필터','하단 보기로 흡입부의 구조를 확인하세요.',[0,-.5,.05]],['박스형 바디','스테인리스 소재의 박스형 외관을 살펴보세요.',[.5,.15,0]],['하부 디자인','하부의 구성과 조명 위치를 확인하세요.',[.27,-.5,.34]]],url:'https://www.navienhouse.com/products/G2000030038'},
-  {id:'RGI350-03TAAC',category:'hood',categoryName:'레인지후드',name:'레인지후드',family:'NAVIEN · RANGE HOOD',description:'RGI350-03TAAC의 입체적인 제품 미리보기. 본체의 실루엣과 디테일을 자유롭게 회전하며 확인하세요.',tags:['레인지후드','제품 디테일','360° 보기'],color:'모델 기본 색상',swatch:'#323536',orbit:'43.1deg 86.5deg auto',points:[['전면 디자인','제품 전면의 디자인과 구성을 확인하세요.',[0,.05,.5]],['하부 구조','하단 보기로 하부 구조를 살펴보세요.',[0,-.5,.05]],['측면 실루엣','측면에서 본체의 깊이와 형태를 확인하세요.',[.5,.02,0]],['본체 디테일','확대해서 제품의 마감과 외관을 살펴보세요.',[-.3,.3,.3]]],url:'https://www.navienhouse.com/'}
+  {"id":"EOF-1413NT","scenes":[{"src":"scenes/EOF-1413NT-1.webp","alt":"주방에 놓인 나비엔 매직 멀티 광파 오븐"},{"src":"scenes/EOF-1413NT-2.webp","alt":"나비엔 매직 오븐에서 꺼낸 로스트 요리"}],"comingSoon":true,"category":"oven","categoryName":"멀티 광파 오븐","name":"멀티 광파 오븐","family":"NAVIEN MAGIC · MULTI OVEN","description":"에어프라이·전자레인지·오븐·그릴 등 10가지 조리 기능과 트리플 히팅, 80가지 자동요리를 담은 나비엔 매직 멀티 광파 오븐.","tags":["10가지 조리 기능","트리플 히팅","80가지 자동요리"],"color":"화이트","swatch":"#eeefeb","orbit":"30deg 75deg auto","size":"520 × 528 × 327",specs:[["용량","30L(가용용량 17L)"],["정격전압","220V / 60Hz"],["최대소비전력",[["전자레인지","1,500W"],["오븐","2,400W"],["그릴","2,400W"]]],["고주파출력","전자레인지 1,000W"],["제품사이즈",[["조리실","(W)351 X (D)351 X (H)240.5mm"],["제품 외형","(W)520 X (D)528 X (H)327mm"]]],["제품중량","19.2kg"],["구성품","오븐팬, 낮은석쇠, 높은석쇠, 오븐장갑"],["KC인증번호","SU07788-18005"],["전파인증번호","R-R-T8R-EON-CP3A"]],"points":[["10가지 조리 기능","에어프라이·전자레인지·오븐·그릴·간편식·토스트·베이킹·발효·식품건조·해동을 하나의 오븐으로 사용할 수 있습니다.",[0.39,0.1,0.5],"front"],["트리플 히팅","원적외선 빛, 컨벡션 대류 열풍, 1,000W 고주파 출력으로 겉부터 속까지 조리합니다.",[-0.09,0.02,-0.3],"front","interior"],["80가지 자동요리","메뉴를 선택하면 온도와 시간을 직접 맞추지 않아도 다양한 요리를 간편하게 조리할 수 있습니다.",[0.39,0.26,0.51],"front"],["Pull-down 도어","문을 아래로 내리는 방식으로 음식을 넣고 꺼낼 수 있습니다. 도어 열기 버튼으로 내부 구조를 살펴보세요.",[-0.1,0.34,0.52],null,"door"],["LED 가이드 라이팅 · 터치 & 다이얼","사용 중인 기능을 LED 가이드 라이팅으로 확인하고, 터치 버튼과 다이얼을 눌러 설정할 수 있습니다.",[0.39,-0.2,0.52],"front"],["스테인리스 조리실 · 히든 광파 그릴","스테인리스 소재의 내부와 히든 광파 그릴로 조리실을 닦아 관리할 수 있습니다.",[-0.09,0.34,-0.02],"front","interior"],["30L 조리실 · 분리형 회전접시","용량은 30L, 가용용량은 17L입니다. 회전접시를 분리해 세척하고 오븐팬과 높은·낮은 석쇠를 요리에 맞춰 활용할 수 있습니다.",[-0.09,-0.31,0.05],"front","interior"]],"url":null},
+  {id:'RAB552-09TCAC',scenes:[{"src":"scenes/RAB552-09TCAC-1.jpg","alt":"모던한 주방에 설치된 나비엔 매직 박스 3D 에어후드"},{"src":"scenes/RAB552-09TCAC-2.jpg","alt":"벽에 설치된 나비엔 매직 박스 3D 에어후드"},{"src":"scenes/RAB552-09TCAC-3.jpg","alt":"요리 중인 주방 위에서 작동하는 나비엔 매직 박스 3D 에어후드"}],category:'hood',categoryName:'3D 에어후드',name:'3D 에어후드 박스형',family:'NAVIEN MAGIC · AIR HOOD',description:'박스형 디자인의 나비엔 매직 3D 에어후드. 전면 디자인과 하부 흡입부를 다양한 각도에서 확인하세요.',tags:['3D 에어후드','박스형','스테인리스'],color:'화이트, 실버',swatch:'#b5b9bc',defaultColor:1,colors:[{name:'화이트',swatch:'#f4f4f1',materials:{'Brushed stainless | front and lower skin':[[.86,.86,.84,1],.04,.4],'Brushed stainless | side skins':[[.8,.8,.78,1],.04,.42]}},{name:'실버',swatch:'#b5b9bc'}],orbit:'-30deg 75deg auto',size:'898 × 520 × 350',specs:[["사이즈(mm)","가로너비 900"],["풍량","550/350/280/180 CMH(100Pa, 4단)<br>250/200/150(가스)"],["소음","41~55dB"],["색상","화이트, 실버"],["타입","3D에어후드"],["사이즈(가로너비)","900mm"],["운전 단수","전기 4단, 가스 3단"],["주요 기능","저소음모터(BLDC), 3D에어커튼, 전기레인지 연동, 가스레인지 연동"]],source:'https://www.kdnavien.co.kr/upload/products/product-doc/20250918100337238.pdf',featureSource:'https://www.navienhouse.com/products/G2000030029',points:[["3D 에어커튼 · 무빙 블레이드","요리할 때 발생하는 연기와 냄새, 유해 물질의 확산을 줄이는 에어커튼. 전기·가스레인지에 맞춰 바람 방향과 풍량을 달리합니다.",[-0.28,-0.48,0.33],"bottom"],["저소음 BLDC 모터","BLDC 모터로 조리 중 발생하는 미세먼지와 유해 물질을 배출합니다.",[0.12,0.49,-0.12],"back"],["자동운전 · 레인지 연동","조리 시작에 맞춰 작동하고 풍량을 자동 조절합니다. 조리 후에는 잔여 유해 물질 배출을 위해 연장 운전한 뒤 종료합니다. 기성 전기레인지는 별매 연동키트가 필요합니다.",[0,-0.03,0.51],"front"],["터치 디스플레이 · LED 조명","경사진 패널의 터치 버튼으로 손쉽게 조작하고, LED 조명으로 조리 공간을 밝힐 수 있습니다.",[0.32,-0.48,0.34],"bottom"],["분리·세척하는 스테인리스 필터","손잡이로 필터를 분리해 청소할 수 있습니다. 고온에 강한 금속 소재로 식기세척기를 이용한 관리도 가능합니다.",[-0.05,-0.5,-0.08],"bottom"],["필터 청소 알림 · 오일 콜렉터","필터 청소 시점을 디스플레이로 알려줍니다. 오일 콜렉터는 흡입한 기름이 떨어지는 것을 막고 청소 시점 확인을 돕습니다.",[0.28,-0.5,-0.18],"bottom"],["역류방지 전동댐퍼","배기구를 통해 들어오는 외부의 불쾌한 냄새와 공기, 소음을 차단하도록 설계했습니다.",[0,0.5,-0.12],"back"]],url:'https://www.navienhouse.com/products/G2000030029'},
+  {"id":"RGI350-03TAAC","scenes":[{"src":"scenes/RGI350-03TAAC-1.webp","alt":"주방에 설치된 나비엔 매직 연동형 아일랜드 후드"},{"src":"scenes/RGI350-03TAAC-2.webp","alt":"아일랜드 후드가 설치된 주방에서 여유롭게 요리하는 모습"}],"comingSoon":true,"category":"hood","categoryName":"아일랜드 후드","name":"연동형 아일랜드 후드","family":"NAVIEN MAGIC · ISLAND HOOD","description":"나비엔 매직 연동형 아일랜드 후드. 연동을 지원하는 나비엔 매직 인덕션과 연결해 후드와 조명을 켜고, 화력에 맞춰 풍량을 자동 조절합니다.","tags":["인덕션 자동 연동","아일랜드형","스마트 앱"],"color":"스테인리스 스틸","swatch":"#919596","orbit":"43.1deg 86.5deg auto","size":"360 × 360 × 750",specs:[["풍량(CMH)","450 / 400 / 290 (100Pa, 3단, 320)"],["소음(dB)","51 / 50 / 48"],["사이즈 (W x D x H, mm)","360 x 360 x 750"],["중량(Kg)","16kg"],["덕트 연결구(Φ)","125"],["전원","220V, 60Hz"],["소비전력(W)","102W"],["스위치","3단 터치 스위치"],["필터","알루미늄 3중망 필터 + STS 타공망 필터"],["소재","스테인리스 스틸"],["조명","LED 램프"],["팬","AC 팬"]],"points":[["인덕션 자동 연동","연동이 지원되는 나비엔 매직 인덕션과 연결하면 조리 시작에 맞춰 후드와 조명이 켜지고, 화력에 맞춰 풍량을 조절합니다. 조리 후 남은 냄새와 연기도 관리합니다.",[0,-0.37,0.5],"front"],["풍량 조절 모터","조리 중 발생하는 냄새와 유해 물질을 흡입해 주방에 오래 머무는 것을 줄여줍니다.",[0.28,0.08,0.36],"side"],["3중 필터망 · 오일컬렉터","알루미늄 3중망 필터와 STS 타공망 필터, 오일컬렉터가 조리 중 올라오는 기름을 걸러 후드 내부의 기름때를 줄여줍니다.",[0,-0.5,-0.05],"bottom"],["모던한 아일랜드 디자인","아일랜드 주방에 어울리는 스테인리스 스틸 디자인. 조리 공간 바로 위에서 연기와 냄새를 흡입합니다.",[0.5,0.15,0],"side"],["밝은 LED 조명","밝은 LED 램프로 조리 공간을 밝혀 요리하는 동안 시야를 확보해 줍니다.",[0.32,-0.5,0.28],"bottom"],["터치 조작 · 필터 세척 알림","자동모드와 자주 쓰는 기능을 터치로 조작하고, 필터 세척 알림으로 관리 시점을 확인할 수 있습니다.",[0,-0.39,0.51],"front"],["나비엔 스마트 앱","스마트 앱에서 전원·풍량·조명을 제어하고 인덕션 연동을 설정할 수 있습니다. 연결 가능한 인덕션 모델도 앱에서 확인할 수 있습니다.",[-0.28,-0.37,0.5],"front"]],"url":null}
 ];
-const icons={search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',cube:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V8M12 13v10M7.5 5.5l9 5"/>',front:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M10 18h4"/>',side:'<path d="M7 3h8l3 3v15H7V3Zm8 0v4h3"/>',back:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 10h6M9 13h6M9 16h6"/>',layers:'<path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/>',ruler:'<path d="m3 16 13-13 5 5L8 21l-5-5Zm10-10 2 2m-5 1 2 2m-5 1 2 2m-5 1 2 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',rotate:'<path d="M3 10a9 9 0 0 1 16-5l2 3M21 3v5h-5M21 14a9 9 0 0 1-16 5l-2-3M3 21v-5h5"/>',reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 8"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.2"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',external:'<path d="M14 3h7v7M21 3l-11 11M10 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>'};
+const icons={door:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M4 21h16M14.5 12h1"/>',bulb:'<path d="M9 18h6M9 21h6M8 13a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3ZM12 1V0M4 4 2 2M20 4l2-2M3 10H1M23 10h-2"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',cube:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V8M12 13v10M7.5 5.5l9 5"/>',front:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M10 18h4"/>',side:'<path d="M7 3h8l3 3v15H7V3Zm8 0v4h3"/>',back:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 10h6M9 13h6M9 16h6"/>',layers:'<path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/>',ruler:'<path d="m3 16 13-13 5 5L8 21l-5-5Zm10-10 2 2m-5 1 2 2m-5 1 2 2m-5 1 2 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',rotate:'<path d="M3 10a9 9 0 0 1 16-5l2 3M21 3v5h-5M21 14a9 9 0 0 1-16 5l-2-3M3 21v-5h5"/>',reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 8"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.2"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',external:'<path d="M14 3h7v7M21 3l-11 11M10 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`;
 function decorate(root=document){root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));}
 decorate();
 const mv=$('#viewer');
 let selected=PRODUCTS[0],filter='all',query='',tab='info',showPoints=true,showDimensions=false,spinning=false,loaded=false,selectedPoint=-1,modelSize=null,modelCenter=null,loadSerial=0;
-const snapshots=new Map();
+const snapshots=new Map(PRODUCTS.map(p=>[p.id,asset(`${p.id}.webp`)]));
+const lightTextureCache=new Map();
+const lightStates=new Map();
+let lightControls=null;
+let lightRig=null;
+let ovenDoor=null,ovenOpen=false;
+let colorIndex=0,colorBase=null;
 let toastTimer,dimensionFrame;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2600);}
 function renderList(){
   const matches=PRODUCTS.filter(p=>(filter==='all'||p.category===filter)&&`${p.id} ${p.name} ${p.categoryName} 경동 나비엔`.toLowerCase().includes(query));
   $('#result-count').textContent=`${matches.length}개 모델 · ${filter==='all'?'전체 컬렉션':filter==='oven'?'오븐 컬렉션':'후드 컬렉션'}`;
-  $('#product-list').innerHTML=matches.length?matches.map(p=>`<button class="product-card ${p.id===selected.id?'active':''}" data-product="${p.id}" aria-pressed="${p.id===selected.id}"><span class="thumb" data-thumb="${p.id}"></span><span><strong>${p.id}</strong><span class="card-category">${p.name} · NAVIEN</span><span class="card-note">360° 제품 둘러보기</span><span class="swatches"><i style="background:${p.swatch}"></i></span></span></button>`).join(''):'<div class="empty">검색 결과가 없습니다.<br>다른 모델명을 입력해 보세요.</div>';
+  $('#product-list').innerHTML=matches.length?matches.map(p=>`<button class="product-card ${p.id===selected.id?'active':''}" data-product="${p.id}" aria-pressed="${p.id===selected.id}"><span class="thumb" data-thumb="${p.id}"></span><span><strong>${p.id}</strong><span class="card-category">${p.name} · NAVIEN</span><span class="card-note">${p.comingSoon?'출시 예정 · 360° 미리보기':'360° 제품 둘러보기'}</span><span class="swatches"><i style="background:${p.swatch}"></i></span></span></button>`).join(''):'<div class="empty">검색 결과가 없습니다.<br>다른 모델명을 입력해 보세요.</div>';
   $$('[data-product]').forEach(b=>b.onclick=()=>selectProduct(b.dataset.product));
   matches.forEach(p=>renderThumbnail(p));
 }
 function renderThumbnail(p){
-  const wrap=$(`[data-thumb="${p.id}"]`);if(!wrap)return;
-  if(snapshots.has(p.id)){const img=new Image();img.alt=p.name;img.src=snapshots.get(p.id);wrap.replaceChildren(img);return;}
-  const mini=document.createElement('model-viewer');
-  mini.src=asset(`${p.id}.glb`);mini.alt=p.name;mini.setAttribute('loading','eager');mini.setAttribute('reveal','auto');mini.setAttribute('camera-orbit',p.orbit);mini.setAttribute('environment-image',p.id==='RGI350-03TAAC'?'neutral':asset('studio-environment.hdr'));mini.setAttribute('interaction-prompt','none');mini.setAttribute('exposure','1.05');mini.setAttribute('shadow-intensity','.4');
-  mini.addEventListener('load',()=>setTimeout(async()=>{if(!mini.isConnected)return;try{const blob=await mini.toBlob({mimeType:'image/png',idealAspect:true});const image=URL.createObjectURL(blob);snapshots.set(p.id,image);const img=new Image();img.alt=p.name;img.src=image;wrap.replaceChildren(img);if(selected.id===p.id&&tab==='image')renderDetails();}catch{}},350),{once:true});wrap.append(mini);
+  const wrap=$('[data-thumb="'+p.id+'"]');if(!wrap)return;
+  const img=new Image();img.alt=p.name;img.src=snapshots.get(p.id);img.decoding='async';wrap.replaceChildren(img);
 }
 function selectProduct(id,initial=false){
   if(selected.id===id&&!initial)return;
   selected=PRODUCTS.find(p=>p.id===id);const p=selected;
   loadSerial++;loaded=false;modelSize=null;modelCenter=null;selectedPoint=-1;
+  if(lightRig){lightRig.dispose();lightRig=null;}
+  if(ovenDoor){ovenDoor.dispose();ovenDoor=null;}
+  colorIndex=p.defaultColor||0;colorBase=null;
+  lightControls=null;
   $('#loading').classList.remove('hide');$('#loading b').textContent='3D 제품을 불러오고 있어요';
   $('#model-family').textContent=p.family;$('#model-title').textContent=p.id;
   $('#detail-category').textContent=p.categoryName;$('#detail-index').textContent=`0${PRODUCTS.indexOf(p)+1} / 3`;
-  $('#detail-title').textContent=p.id;$('#loading').setAttribute('aria-hidden','true');$('.detail-scroll').scrollTop=0;$('#detail-description').textContent=p.description;$('#detail-tags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
-  $('#purchase-model').textContent=`${p.id} · ${p.name}`;$('#product-link').href=p.url;
+  $('#detail-title').textContent=p.id;$('#loading').setAttribute('aria-hidden','true');$('.detail-scroll').scrollTop=0;$('#detail-description').textContent=p.description;$('#detail-tags').innerHTML=(p.comingSoon?'<span class="release-tag">출시 예정</span>':'')+p.tags.map(t=>`<span>${t}</span>`).join('');
+  $('#purchase-model').textContent=`${p.id} · ${p.name}`;
+  $('.purchase .eyebrow').textContent=p.comingSoon?'제품 출시 안내':'제품 구매 안내';
+  $('.purchase h3').textContent=p.comingSoon?'출시 예정 제품입니다':'경동의 제품을 만나보세요';
+  $('.purchase>small').textContent=p.comingSoon?'제품 출시 후 구매 정보가 제공됩니다.':'판매가 및 구매 조건은 공식 판매처에서 확인하세요.';
+  $('#product-link').hidden=!!p.comingSoon;$('#launch-status').hidden=!p.comingSoon;
+  if(p.url)$('#product-link').href=p.url;else $('#product-link').removeAttribute('href');
   mv.innerHTML='';mv.alt=`경동 ${p.name} ${p.id} 3D 모델`;
-  mv.setAttribute('camera-orbit',p.orbit);mv.setAttribute('camera-target','auto auto auto');
+  mv.setAttribute('max-camera-orbit','auto 175deg auto');mv.setAttribute('camera-orbit',p.orbit);mv.setAttribute('camera-target','auto auto auto');
   mv.setAttribute('environment-image',p.id==='RGI350-03TAAC'?'neutral':asset('studio-environment.hdr'));
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
   mv.src=asset(`${p.id}.glb`);$('#point-caption').hidden=true;$('#dimension-lines').innerHTML='';
@@ -50,17 +62,132 @@ function selectProduct(id,initial=false){
 }
 mv.addEventListener('load',()=>{
   loaded=true;$('#loading').classList.add('hide');modelSize=mv.getDimensions();modelCenter=mv.getBoundingBoxCenter();
+  prepareOvenDoor();
   buildHotspots();if(tab==='info')renderDetails();
+  prepareTaskLights();
+  prepareColors();
 });
 mv.addEventListener('error',()=>{$('#loading b').textContent='모델을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';});
-mv.addEventListener('camera-change',()=>{drawDimensions();if(tab==='info'&&$('#rotation-range')){const theta=Math.round(mv.getCameraOrbit().theta*180/Math.PI);$('#rotation-range').value=((theta%360)+360)%360;$('#rotation-value').textContent=`${((theta%360)+360)%360}°`;}});
+mv.addEventListener('camera-change',drawDimensions);
 function updatePressed(id,on){const b=$('#'+id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
+function prepareColors(){
+  const options=selected.colors;if(!options||!mv.model)return;
+  const names=new Set(options.flatMap(c=>Object.keys(c.materials||{})));colorBase=new Map();
+  mv.model.materials.forEach(m=>{if(!names.has(m.name))return;const p=m.pbrMetallicRoughness;colorBase.set(m.name,[[...p.baseColorFactor],p.metallicFactor,p.roughnessFactor]);});
+  applyColor();
+}
+function applyColor(){
+  const option=selected.colors?.[colorIndex];if(!option||!colorBase||!mv.model)return;
+  mv.model.materials.forEach(m=>{const base=colorBase.get(m.name);if(!base)return;const [color,metal,rough]=option.materials?.[m.name]||base;const p=m.pbrMetallicRoughness;p.setBaseColorFactor(color);p.setMetallicFactor(metal);p.setRoughnessFactor(rough);});
+}
+function selectColor(index){
+  if(!selected.colors||index===colorIndex)return;colorIndex=index;applyColor();
+  $$('[data-color]').forEach(b=>b.setAttribute('aria-checked',String(Number(b.dataset.color)===colorIndex)));
+  const name=$('#color-name');if(name)name.textContent=selected.colors[colorIndex].name;
+}
+function prepareOvenDoor(){
+  if(selected.id!=='EOF-1413NT')return;
+  try{
+    ovenDoor=new window.NavienOvenDoor(mv,()=>{updateDoorButton();updateOvenHotspots();});
+    ovenDoor.setOpen(ovenOpen,false);
+  }catch(error){console.warn('Oven door could not be prepared:',error.message);}
+}
+function updateDoorButton(){
+  const button=$('#door-toggle');if(!button)return;
+  button.disabled=!loaded||!ovenDoor;updatePressed('door-toggle',ovenOpen);
+  button.dataset.state=ovenOpen?'open':'closed';$('#door-label').textContent=ovenOpen?'도어 닫기':'도어 열기';
+  $('#door-status').textContent=ovenOpen?'열림':'닫힘';
+}
+function toggleOvenDoor(){
+  if(!loaded||!ovenDoor)return;
+  ovenOpen=!ovenOpen;ovenDoor.setOpen(ovenOpen);
+}
+function updateOvenHotspots(){
+  if(!ovenDoor)return;
+  mv.querySelectorAll('[data-oven-part]').forEach(button=>{
+    const point=selected.points[Number(button.dataset.pointIndex)];
+    if(button.dataset.ovenPart==='interior')button.hidden=ovenDoor.progress<.25;
+    if(button.dataset.ovenPart==='door'){
+      const position=point[2].map((v,i)=>modelCenter[['x','y','z'][i]]+v*modelSize[['x','y','z'][i]]);
+      const transformed=ovenDoor.transformDoorPoint(position).join(' ');button.dataset.position=transformed;
+      mv.updateHotspot({name:button.slot,position:transformed});
+    }
+  });
+}
+function updateLightButton(){
+  const button=$('#light-toggle');if(!button)return;
+  const on=lightStates.get(selected.id)||false;
+  updatePressed('light-toggle',on);$('#light-label').textContent=on?'조명 끄기':'조명 켜기';$('#light-status').textContent=on?'ON':'OFF';
+  button.disabled=!loaded||!lightControls;
+  const lightView=$('#light-view');if(lightView){lightView.hidden=!on;lightView.disabled=button.disabled;}
+}
+async function prepareTaskLights(){
+  if(selected.category!=='hood')return;
+  const serial=loadSerial,productId=selected.id,materials=mv.model.materials;
+  try{
+    if(productId==='RAB552-09TCAC'){
+      const material=materials.find(m=>m.name==='Frosted task light diffuser');
+      if(!material)throw new Error('Task light diffuser not found');
+      lightControls={material};
+    }else{
+      // RGI's lights are baked into its bottom texture. Use a mask so only the
+      // two lamp strips emit light, and preserve the filter and steel finish.
+      const material=materials[6],source=material.pbrMetallicRoughness.baseColorTexture.texture.source;
+      let textures=lightTextureCache.get(productId);
+      if(!textures){
+      const thumbnail=await source.createThumbnail(1024,1024);
+      let image;
+      try{image=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=thumbnail;});}
+      finally{URL.revokeObjectURL(thumbnail);}
+      const makeCanvas=()=>{const c=document.createElement('canvas');c.width=1024;c.height=1024;return c;};
+      const off=makeCanvas(),on=makeCanvas(),mask=makeCanvas();
+      off.getContext('2d').drawImage(image,0,0);on.getContext('2d').drawImage(image,0,0);
+      const maskCtx=mask.getContext('2d');maskCtx.fillStyle='#000';maskCtx.fillRect(0,0,1024,1024);
+      for(const [x,y,w,h] of [[56,130,33,758],[935,128,33,756]]){
+        for(const [canvas,color] of [[off,'#92928c'],[on,'#fff5dd'],[mask,'#fff']]){
+          const ctx=canvas.getContext('2d');ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,5);ctx.fill();
+        }
+      }
+      const [offTexture,onTexture,emissionTexture]=await Promise.all([off,on,mask].map(c=>mv.createTexture(c.toDataURL('image/png'))));
+      textures={offTexture,onTexture,emissionTexture};lightTextureCache.set(productId,textures);
+      }
+      if(serial!==loadSerial)return;
+      material.emissiveTexture.setTexture(textures.emissionTexture);
+      lightControls={material,offTexture:textures.offTexture,onTexture:textures.onTexture};
+    }
+    if(serial!==loadSerial)return;
+    lightRig=new window.NavienLightRig(mv,productId,modelSize,modelCenter);
+    applyTaskLights(lightStates.get(productId)||false);
+    updateLightButton();
+  }catch(error){
+    if(serial!==loadSerial)return;
+    lightControls=null;updateLightButton();
+    console.warn('LED preview could not be prepared:',error.message||error);
+  }
+}
+function applyTaskLights(on){
+  if(!lightControls)return;
+  const {material,offTexture,onTexture}=lightControls;
+  if(offTexture)material.pbrMetallicRoughness.baseColorTexture.setTexture(on?onTexture:offTexture);
+  else material.pbrMetallicRoughness.setBaseColorFactor(on?[1,.93,.76,1]:[.55,.57,.58,1]);
+  material.setEmissiveFactor(on?[1,.83,.56]:[0,0,0]);
+  material.setEmissiveStrength(on?2.5:0);
+  lightRig?.setEnabled(on);
+  lightStates.set(selected.id,on);updateLightButton();
+}
+function toggleTaskLights(){
+  if(!loaded||!lightControls)return;
+  applyTaskLights(!lightStates.get(selected.id));$('#point-caption').hidden=true;
+
+}
 function buildHotspots(){
   mv.querySelectorAll('button,[slot^="hotspot-"]').forEach(e=>e.remove());
   if(!loaded)return;
   if(showPoints&&!showDimensions)selected.points.forEach((point,i)=>{
     const b=document.createElement('button');b.className='hotspot';b.textContent=i+1;b.slot=`hotspot-point-${i}`;b.dataset.position=point[2].map((v,n)=>modelCenter[['x','y','z'][n]]+v*modelSize[['x','y','z'][n]]).join(' ');b.dataset.normal=point[2].map(v=>Math.sign(v)).join(' ');b.dataset.visibilityAttribute='visible';b.title=point[0];b.setAttribute('aria-label',point[0]);b.onclick=()=>focusPoint(i);mv.append(b);
+    if(selected.id==='EOF-1413NT'&&point[4]){b.dataset.ovenPart=point[4];b.dataset.pointIndex=i;if(point[4]==='interior')b.dataset.normal='0 0 1';}
   });
+  updateOvenHotspots();
   if(showDimensions){
     const {x:w,y:h,z:d}=modelSize,c=modelCenter;
     const positions=[[c.x-w/2,c.y-h/2,c.z+d/2],[c.x+w/2,c.y-h/2,c.z+d/2],[c.x+w/2,c.y+h/2,c.z+d/2],[c.x+w/2,c.y-h/2,c.z-d/2]];
@@ -75,45 +202,51 @@ function focusPoint(i){
   buildHotspots();selectedPoint=i;
   $$('.hotspot').forEach((b,n)=>b.classList.toggle('selected',n===i));
   const point=selected.points[i];$('#point-caption').innerHTML=`<b>${i+1}. ${point[0]}</b><span>${point[1]}</span>`;$('#point-caption').hidden=false;
+  if(ovenDoor&&point[4]&&!ovenOpen){ovenOpen=true;ovenDoor.setOpen(true);}
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
-  if(i===1&&selected.category==='hood')setView('bottom');
+  const pointView=point[3]||(i===1&&selected.category==='hood'?'bottom':null);
+  if(pointView)setView(pointView);
 }
 function drawDimensions(){
+  const svg=$('#dimension-lines');
+  if(!showDimensions||!loaded){if(svg.childElementCount)svg.replaceChildren();return;}
   cancelAnimationFrame(dimensionFrame);dimensionFrame=requestAnimationFrame(()=>{
-    const svg=$('#dimension-lines');if(!showDimensions||!loaded){svg.innerHTML='';return;}
     const points=[0,1,2,3].map(i=>mv.queryHotspot(`hotspot-dim-${i}`)?.canvasPosition);
     if(points.some(p=>!p))return;
-    const values=modelMeasurements();const unknown=selected.id==='RGI350-03TAAC';const pairs=[[0,1,unknown?'가로':values[0]+' mm'],[1,2,unknown?'높이':values[2]+' mm'],[1,3,unknown?'깊이':values[1]+' mm']];
+    const values=modelMeasurements();const unknown=!selected.size&&selected.id==='RGI350-03TAAC';const pairs=[[0,1,unknown?'가로':values[0]+' mm'],[1,2,unknown?'높이':values[2]+' mm'],[1,3,unknown?'깊이':values[1]+' mm']];
     svg.innerHTML=pairs.map(([a,b,label])=>`<line x1="${points[a].x}" y1="${points[a].y}" x2="${points[b].x}" y2="${points[b].y}"/><text x="${(points[a].x+points[b].x)/2}" y="${(points[a].y+points[b].y)/2-10}" text-anchor="middle">${label}</text>`).join('');
   });
 }
-function modelMeasurements(){return modelSize?['x','z','y'].map(k=>Math.round(modelSize[k]*1000)):null;}
+function modelMeasurements(){return selected.size?selected.size.split('×').map(v=>Number(v.trim())):modelSize?['x','z','y'].map(k=>Math.round(modelSize[k]*1000)):null;}
 function setView(view){
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
   const views={front:'0deg 90deg auto',side:'90deg 90deg auto',back:'180deg 90deg auto',bottom:'0deg 175deg auto'};
-  mv.cameraOrbit=views[view]||selected.orbit;
+  lightRig?.showContext(view!=='bottom');
+  mv.cameraTarget='auto auto auto';mv.cameraOrbit=views[view]||selected.orbit;
   $$('.toolbar [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
 }
 function renderDetails(){
   $$('.detail-tabs button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
   const p=selected,content=$('#detail-content');
   if(tab==='image'){
-    const snapshot=snapshots.get(p.id);
-    content.innerHTML=`<h3 class="detail-gallery-title">${p.name} · 제품 이미지</h3>${snapshot?`<img class="image-preview" src="${snapshot}" alt="${p.id} 3D 렌더링 이미지">`:'<div class="summary-box"><p>모델이 준비되면 제품 이미지가 표시됩니다.</p></div>'}<p class="image-note">제공된 3D 모델을 렌더링한 이미지입니다.<br>현재 보고 있는 각도도 이미지로 저장할 수 있습니다.</p><button id="save-image" class="secondary-button">현재 3D 화면 이미지 저장</button>`;
-    $('#save-image').onclick=saveImage;return;
+    const snapshot=snapshots.get(p.id),scenes=p.scenes||[];
+    const gallery=scenes.length?`<img id="scene-main" class="scene-main" src="${asset(scenes[0].src)}" alt="${scenes[0].alt}">${scenes.length>1?`<div class="scene-thumbs" role="group" aria-label="연출 이미지 선택">${scenes.map((c,i)=>`<button type="button" class="scene-thumb" data-scene="${i}" aria-pressed="${i===0}" aria-label="${i+1}번째 연출 이미지 보기"><img src="${asset(c.src)}" alt=""></button>`).join('')}</div>`:''}`
+      :snapshot?`<img class="image-preview" src="${snapshot}" alt="${p.id} 3D 렌더링 이미지">`:'<div class="summary-box"><p>모델이 준비되면 제품 이미지가 표시됩니다.</p></div>';
+    content.innerHTML=`<h3 class="detail-gallery-title">${p.name} · 제품 이미지</h3>${gallery}<p class="image-note">${scenes.length?'제품 연출 이미지입니다.':'제공된 3D 모델을 렌더링한 이미지입니다.'}</p>`;
+    $$('[data-scene]').forEach(b=>b.onclick=()=>{const c=scenes[Number(b.dataset.scene)];const main=$('#scene-main');main.src=asset(c.src);main.alt=c.alt;$$('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+    return;
   }
   if(tab==='spec'){
-    const rows=[['모델명',p.id],...(p.specs||[['제품 유형',p.categoryName],['색상',p.color],['제품 치수','공식 사양 확인 필요'],['구성','제공된 3D 모델 기준']])];
-    content.innerHTML=`<h3 class="section-label">제품 사양</h3><table class="spec-table"><tbody>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table><p class="source-note">${p.source?`사양 출처: <a href="${p.source}" target="_blank" rel="noopener noreferrer">경동나비엔 공식 카탈로그</a><br>설치 조건과 세부 사양은 공식 자료를 확인하세요.`:'상세 사양은 공식 제품 정보에서 확인해 주세요. 제공된 3D 파일에는 제품 사양표가 포함되어 있지 않습니다.'}</p>`;return;
+    const rows=[['모델명',p.id],...(p.specs||[['제품 유형',p.categoryName],['색상',p.color],['제품 치수',p.comingSoon?'제품 사양 준비 중':'공식 사양 확인 필요'],['구성','제공된 3D 모델 기준']])];
+    const cell=v=>Array.isArray(v)?v.map(([k,x])=>`<span class="spec-sub-row"><em>${k}</em><span>${x}</span></span>`).join(''):v;
+    content.innerHTML=`<h3 class="section-label">제품 스펙</h3><table class="spec-table"><caption class="sr-only">${p.id} 모델 스펙</caption><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${cell(v)}</td></tr>`).join('')}</tbody></table>${p.specNotes?`<ul class="spec-notes">${p.specNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}`;return;
   }
   const measure=selected.id==='RGI350-03TAAC'?null:modelMeasurements();
-  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3><p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div><div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'공식 카탈로그 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p><div class="simulation"><label for="rotation-range">360° 회전 시뮬레이션 <output id="rotation-value">${Math.round(parseFloat(p.orbit)+360)%360}°</output></label><input id="rotation-range" type="range" min="0" max="360" step="1" value="${Math.round(parseFloat(p.orbit)+360)%360}"><p>슬라이더로 제품을 원하는 각도에서 살펴보세요.</p></div></div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
-  $('#rotation-range').oninput=e=>{mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);const orbit=mv.getCameraOrbit();mv.cameraOrbit=`${e.target.value}deg ${orbit.phi*180/Math.PI}deg ${orbit.radius}m`;$('#rotation-value').textContent=e.target.value+'°';$$('.toolbar [data-view]').forEach(b=>b.classList.remove('active'));};
+  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>LED 조명</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('bulb')}</span><span id="light-label">조명 켜기</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
+  $$('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
+  const doorButton=$('#door-toggle');if(doorButton){doorButton.onclick=toggleOvenDoor;updateDoorButton();}
+  const lightButton=$('#light-toggle');if(lightButton){lightButton.onclick=toggleTaskLights;$('#light-view').onclick=()=>lightRig?.zoomToLight();updateLightButton();}
   $$('[data-point]').forEach(b=>b.onclick=()=>focusPoint(Number(b.dataset.point)));
-}
-async function saveImage(){
-  if(!loaded){toast('모델이 로드된 후 다시 시도해 주세요.');return;}
-  try{const blob=await mv.toBlob({mimeType:'image/png',idealAspect:true});const a=document.createElement('a');a.download=`${selected.id}_3D.png`;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('현재 각도의 제품 이미지를 저장했습니다.');}catch{toast('이미지를 저장하지 못했습니다. 다시 시도해 주세요.');}
 }
 $$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderList();});
 $('#search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderList();});

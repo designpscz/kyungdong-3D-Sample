@@ -7,11 +7,13 @@
   <title>경동나비엔 | 3D 제품 스튜디오</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="assets/model-viewer.min.js"></script>
+  <script defer src="lighting-scene.js"></script>
+  <script defer src="oven-door.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="경동나비엔 제품 스튜디오 처음으로"><span class="brand-symbol">N</span><span>경동나비엔<small>KYUNGDONG NAVIEN</small></span></a>
+    <a class="brand" href="#" aria-label="PSCZ 제품 스튜디오 처음으로"><img class="brand-logo" src="assets/logo-pscz-red.png" alt="PSCZ" width="278" height="45"></a>
     <div class="header-title"><strong>3D 제품 미리보기</strong><span>NAVIEN PRODUCT STUDIO</span></div>
     <div class="studio-label"><i></i> PRODUCT STUDIO <b>360°</b></div>
     <div class="header-end"><span>쾌적한 생활환경의 시작</span><b>제안 샘플</b></div>
@@ -48,10 +50,10 @@
       <div class="detail-scroll">
         <div class="detail-overline"><span id="detail-category"></span><span id="detail-index"></span></div>
         <h2 id="detail-title"></h2><p id="detail-description" class="detail-description"></p><div id="detail-tags" class="tags"></div>
-        <div class="detail-tabs" role="tablist" aria-label="제품 정보"><button class="active" role="tab" aria-selected="true" data-tab="info">핵심 정보</button><button role="tab" aria-selected="false" data-tab="image">제품 이미지</button><button role="tab" aria-selected="false" data-tab="spec">전체 사양</button></div>
+        <div class="detail-tabs" role="tablist" aria-label="제품 정보"><button class="active" role="tab" aria-selected="true" data-tab="info">핵심 정보</button><button role="tab" aria-selected="false" data-tab="image">제품 이미지</button><button role="tab" aria-selected="false" data-tab="spec">제품 스펙</button></div>
         <div id="detail-content" role="tabpanel"></div>
       </div>
-      <div class="purchase"><div class="eyebrow">제품 구매 안내</div><h3>경동의 제품을 만나보세요</h3><p id="purchase-model"></p><a id="product-link" class="purchase-button" href="https://www.navienhouse.com/" target="_blank" rel="noopener noreferrer">공식 제품 정보 보기<span data-icon="external"></span></a><small>판매가 및 구매 조건은 공식 판매처에서 확인하세요.</small></div>
+      <div class="purchase"><div class="eyebrow">제품 구매 안내</div><h3>경동의 제품을 만나보세요</h3><p id="purchase-model"></p><a id="product-link" class="purchase-button" href="https://www.navienhouse.com/" target="_blank" rel="noopener noreferrer">공식 제품 정보 보기<span data-icon="external"></span></a><div id="launch-status" class="launch-status" hidden>출시 예정</div><small>판매가 및 구매 조건은 공식 판매처에서 확인하세요.</small></div>
     </aside>
   </main>
   <dialog id="help-dialog"><button class="dialog-close icon-button" aria-label="닫기"><span data-icon="close"></span></button><div class="help-visual" data-icon="rotate"></div><div class="eyebrow">EXPLORE IN 360°</div><h2>직접 돌려보면 더 잘 보여요.</h2><p>마우스로 드래그해 제품을 회전하고,<br>휠을 굴려 디테일을 확대해 보세요.</p><div class="help-tips"><span><b>모바일</b> 한 손가락으로 회전 · 두 손가락으로 확대</span><span><b>포인트</b> 제품 위 번호를 눌러 각 부분 살펴보기</span><span><b>치수</b> 3D 모델의 가로 · 높이 · 깊이 확인</span></div><button class="primary dialog-close">둘러보기</button></dialog>
