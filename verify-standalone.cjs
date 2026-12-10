@@ -16,6 +16,8 @@ for(const [name,url] of Object.entries(context.window.__ASSETS)){
   }else if(name.endsWith('.webp')){
     assert.equal(buffer.subarray(0,4).toString(),'RIFF');
     assert.equal(buffer.subarray(8,12).toString(),'WEBP');
+  }else if(/\.jpe?g$/.test(name)){
+    assert.equal(buffer.readUInt16BE(0),0xffd8,'Embedded staged photo must preserve its JPEG header');
   }
 }
 for(const [,attributes,code] of scripts)if(!attributes.includes('module'))new vm.Script(code);

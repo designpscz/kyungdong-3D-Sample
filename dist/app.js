@@ -12,6 +12,7 @@ const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]|
 function decorate(root=document){root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));}
 decorate();
 const mv=$('#viewer');
+let pointCaptionFrame;
 let selected=PRODUCTS[0],filter='all',query='',tab='info',showPoints=true,showDimensions=false,spinning=false,loaded=false,selectedPoint=-1,modelSize=null,modelCenter=null,loadSerial=0;
 const snapshots=new Map(PRODUCTS.map(p=>[p.id,asset(`${p.id}.webp`)]));
 const lightTextureCache=new Map();
@@ -55,7 +56,7 @@ function selectProduct(id,initial=false){
   mv.setAttribute('max-camera-orbit','auto 175deg auto');mv.setAttribute('camera-orbit',p.orbit);mv.setAttribute('camera-target','auto auto auto');
   mv.setAttribute('environment-image',p.id==='RGI350-03TAAC'?'neutral':asset('studio-environment.hdr'));
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
-  mv.src=asset(`${p.id}.glb`);$('#point-caption').hidden=true;$('#dimension-lines').innerHTML='';
+  mv.src=asset(`${p.id}.glb`);hidePointCaption();$('#dimension-lines').innerHTML='';
   $$('.toolbar [data-view]').forEach(b=>b.classList.remove('active'));
   renderList();renderDetails();
   const url=new URL(location.href);url.searchParams.set('product',p.id);try{history.replaceState(null,'',url);}catch{}
@@ -68,8 +69,9 @@ mv.addEventListener('load',()=>{
   prepareColors();
 });
 mv.addEventListener('error',()=>{$('#loading b').textContent='모델을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';});
-mv.addEventListener('camera-change',drawDimensions);
-function updatePressed(id,on){const b=$('#'+id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
+mv.addEventListener('camera-change',refreshViewerOverlays);
+mv.addEventListener('click',event=>{if(!event.composedPath().some(el=>el.classList?.contains('hotspot')))hidePointCaption();});
+function updatePressed(id,on){[$('#'+id),...$$(`[data-sync="${id}"]`)].forEach(b=>{b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
 function prepareColors(){
   const options=selected.colors;if(!options||!mv.model)return;
   const names=new Set(options.flatMap(c=>Object.keys(c.materials||{})));colorBase=new Map();
@@ -113,6 +115,7 @@ function updateOvenHotspots(){
       mv.updateHotspot({name:button.slot,position:transformed});
     }
   });
+  schedulePointCaption();
 }
 function updateLightButton(){
   const button=$('#light-toggle');if(!button)return;
@@ -177,14 +180,14 @@ function applyTaskLights(on){
 }
 function toggleTaskLights(){
   if(!loaded||!lightControls)return;
-  applyTaskLights(!lightStates.get(selected.id));$('#point-caption').hidden=true;
+  applyTaskLights(!lightStates.get(selected.id));hidePointCaption();
 
 }
 function buildHotspots(){
   mv.querySelectorAll('button,[slot^="hotspot-"]').forEach(e=>e.remove());
   if(!loaded)return;
   if(showPoints&&!showDimensions)selected.points.forEach((point,i)=>{
-    const b=document.createElement('button');b.className='hotspot';b.textContent=i+1;b.slot=`hotspot-point-${i}`;b.dataset.position=point[2].map((v,n)=>modelCenter[['x','y','z'][n]]+v*modelSize[['x','y','z'][n]]).join(' ');b.dataset.normal=point[2].map(v=>Math.sign(v)).join(' ');b.dataset.visibilityAttribute='visible';b.title=point[0];b.setAttribute('aria-label',point[0]);b.onclick=()=>focusPoint(i);mv.append(b);
+    const b=document.createElement('button');b.className='hotspot';b.textContent=i+1;b.slot=`hotspot-point-${i}`;b.dataset.position=point[2].map((v,n)=>modelCenter[['x','y','z'][n]]+v*modelSize[['x','y','z'][n]]).join(' ');b.dataset.normal=point[2].map(v=>Math.sign(v)).join(' ');b.dataset.visibilityAttribute='visible';b.setAttribute('aria-label',point[0]);b.setAttribute('aria-controls','point-caption');b.setAttribute('aria-expanded','false');b.onclick=()=>focusPoint(i);mv.append(b);
     if(selected.id==='EOF-1413NT'&&point[4]){b.dataset.ovenPart=point[4];b.dataset.pointIndex=i;if(point[4]==='interior')b.dataset.normal='0 0 1';}
   });
   updateOvenHotspots();
@@ -197,16 +200,44 @@ function buildHotspots(){
 }
 function focusPoint(i){
   if(!loaded)return;
+  if(selectedPoint===i&&!$('#point-caption').hidden){hidePointCaption();return;}
   if(showDimensions){showDimensions=false;updatePressed('dimensions',false);}
   if(!showPoints){showPoints=true;updatePressed('points',true);}
   buildHotspots();selectedPoint=i;
-  $$('.hotspot').forEach((b,n)=>b.classList.toggle('selected',n===i));
-  const point=selected.points[i];$('#point-caption').innerHTML=`<b>${i+1}. ${point[0]}</b><span>${point[1]}</span>`;$('#point-caption').hidden=false;
-  if(ovenDoor&&point[4]&&!ovenOpen){ovenOpen=true;ovenDoor.setOpen(true);}
+  $$('.hotspot').forEach((b,n)=>{b.classList.toggle('selected',n===i);b.setAttribute('aria-expanded',String(n===i));if(n===i)b.setAttribute('aria-describedby','point-caption');else b.removeAttribute('aria-describedby');});
+  const point=selected.points[i],caption=$('#point-caption'),title=document.createElement('b'),description=document.createElement('span');
+  title.textContent=point[0];description.textContent=point[1];caption.replaceChildren(title,description);caption.hidden=false;
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
   const pointView=point[3]||(i===1&&selected.category==='hood'?'bottom':null);
   if(pointView)setView(pointView);
+  schedulePointCaption();
 }
+function hidePointCaption(){
+  selectedPoint=-1;const caption=$('#point-caption');caption.hidden=true;cancelAnimationFrame(pointCaptionFrame);
+  $$('.hotspot').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-expanded','false');b.removeAttribute('aria-describedby');});
+}
+function schedulePointCaption(){
+  cancelAnimationFrame(pointCaptionFrame);
+  if(selectedPoint>=0&&!$('#point-caption').hidden)pointCaptionFrame=requestAnimationFrame(positionPointCaption);
+}
+function positionPointCaption(){
+  const caption=$('#point-caption');if(caption.hidden||selectedPoint<0||!loaded)return;
+  const anchor=mv.querySelector(`[slot="hotspot-point-${selectedPoint}"]`),point=mv.queryHotspot(`hotspot-point-${selectedPoint}`)?.canvasPosition;
+  const wrap=$('#viewer-wrap'),width=wrap.clientWidth,height=wrap.clientHeight;
+  if(!point||anchor?.hidden||point.x<0||point.x>width||point.y<0||point.y>height){caption.style.visibility='hidden';return;}
+  const margin=12,gap=20,bubbleWidth=Math.min(280,width-margin*2);
+  caption.style.width=bubbleWidth+'px';const bubbleHeight=caption.offsetHeight;
+  const clamp=(value,min,max)=>Math.max(min,Math.min(Math.max(min,max),value));
+  let side,x,y;
+  if(width-point.x>=bubbleWidth+gap+margin){side='right';x=point.x+gap;y=point.y-24;}
+  else if(point.x>=bubbleWidth+gap+margin){side='left';x=point.x-bubbleWidth-gap;y=point.y-24;}
+  else{side=height-point.y>=bubbleHeight+gap+margin?'bottom':'top';x=point.x-bubbleWidth/2;y=side==='bottom'?point.y+gap:point.y-bubbleHeight-gap;}
+  x=clamp(x,margin,width-bubbleWidth-margin);y=clamp(y,margin,height-bubbleHeight-margin);
+  caption.dataset.side=side;caption.style.left=x+'px';caption.style.top=y+'px';
+  caption.style.setProperty('--arrow-x',clamp(point.x-x,16,bubbleWidth-16)+'px');
+  caption.style.setProperty('--arrow-y',clamp(point.y-y,16,bubbleHeight-16)+'px');caption.style.visibility='visible';
+}
+function refreshViewerOverlays(){drawDimensions();schedulePointCaption();}
 function drawDimensions(){
   const svg=$('#dimension-lines');
   if(!showDimensions||!loaded){if(svg.childElementCount)svg.replaceChildren();return;}
@@ -239,7 +270,7 @@ function renderDetails(){
   if(tab==='spec'){
     const rows=[['모델명',p.id],...(p.specs||[['제품 유형',p.categoryName],['색상',p.color],['제품 치수',p.comingSoon?'제품 사양 준비 중':'공식 사양 확인 필요'],['구성','제공된 3D 모델 기준']])];
     const cell=v=>Array.isArray(v)?v.map(([k,x])=>`<span class="spec-sub-row"><em>${k}</em><span>${x}</span></span>`).join(''):v;
-    content.innerHTML=`<h3 class="section-label">제품 스펙</h3><table class="spec-table"><caption class="sr-only">${p.id} 모델 스펙</caption><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${cell(v)}</td></tr>`).join('')}</tbody></table>${p.specNotes?`<ul class="spec-notes">${p.specNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}`;return;
+    content.innerHTML=`<h3 class="section-label">제품 스펙</h3><table class="spec-table"><caption class="sr-only">${p.id} 모델 스펙</caption><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${cell(v)}</td></tr>`).join('')}</tbody></table>`;return;
   }
   const measure=selected.id==='RGI350-03TAAC'?null:modelMeasurements();
   content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>LED 조명</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('bulb')}</span><span id="light-label">조명 켜기</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
@@ -253,16 +284,18 @@ $('#search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCas
 $$('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderDetails();});
 $('.detail-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=$$('[data-tab]');let i=tabs.findIndex(b=>b.dataset.tab===tab);i=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;tab=tabs[i].dataset.tab;renderDetails();tabs[i].focus();});
 $$('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-$('#points').onclick=()=>{showPoints=!showPoints;updatePressed('points',showPoints);if(showPoints){showDimensions=false;updatePressed('dimensions',false);}$('#point-caption').hidden=true;buildHotspots();};
-$('#dimensions').onclick=()=>{showDimensions=!showDimensions;updatePressed('dimensions',showDimensions);if(showDimensions){$('#point-caption').hidden=true;toast('원본 3D 모델 기준의 치수입니다.');}buildHotspots();};
+$('#points').onclick=()=>{showPoints=!showPoints;updatePressed('points',showPoints);if(showPoints){showDimensions=false;updatePressed('dimensions',false);}hidePointCaption();buildHotspots();};
+$('#dimensions').onclick=()=>{showDimensions=!showDimensions;updatePressed('dimensions',showDimensions);if(showDimensions){hidePointCaption();toast('원본 3D 모델 기준의 치수입니다.');}buildHotspots();};
 $('#rotate').onclick=()=>{spinning=!spinning;mv.toggleAttribute('auto-rotate',spinning);mv.setAttribute('auto-rotate-delay','0');mv.setAttribute('rotation-per-second','16deg');updatePressed('rotate',spinning);};
-$('#reset').onclick=()=>{showDimensions=false;showPoints=true;updatePressed('dimensions',false);updatePressed('points',true);$('#point-caption').hidden=true;mv.cameraTarget='auto auto auto';mv.resetTurntableRotation();setView(null);buildHotspots();};
+$('#reset').onclick=()=>{showDimensions=false;showPoints=true;updatePressed('dimensions',false);updatePressed('points',true);hidePointCaption();mv.cameraTarget='auto auto auto';mv.resetTurntableRotation();setView(null);buildHotspots();};
+$$('[data-sync]').forEach(b=>b.onclick=()=>$('#'+b.dataset.sync).click());
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('#viewer-wrap').requestFullscreen();}catch{toast('이 브라우저에서는 전체 화면을 지원하지 않습니다.');}};
 $('#help').onclick=()=>$('#help-dialog').showModal();$$('.dialog-close').forEach(b=>b.onclick=()=>$('#help-dialog').close());
 $('#help-dialog').addEventListener('click',e=>{if(e.target===$('#help-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 $('.brand').onclick=e=>{e.preventDefault();filter='all';query='';$('#search').value='';$$('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));selectProduct(PRODUCTS[0].id,true);};
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('#help-dialog').open){e.preventDefault();$('#search').focus();}if(e.key==='Escape')$('#point-caption').hidden=true;});
-window.addEventListener('resize',drawDimensions);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('#help-dialog').open){e.preventDefault();$('#search').focus();}if(e.key==='Escape')hidePointCaption();});
+window.addEventListener('resize',refreshViewerOverlays);
+new ResizeObserver(refreshViewerOverlays).observe($('#viewer-wrap'));
 if(matchMedia('(pointer:coarse)').matches)$('#viewer-hint').textContent='한 손가락으로 회전 · 두 손가락으로 확대해 보세요.';
 const requested=new URLSearchParams(location.search).get('product');
 customElements.whenDefined('model-viewer').then(()=>selectProduct(PRODUCTS.some(p=>p.id===requested)?requested:PRODUCTS[0].id,true));
