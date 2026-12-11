@@ -25,7 +25,8 @@ let lightRig=null;
 let rabPower=null;
 let ovenDoor=null,ovenOpen=false;
 let colorIndex=0,colorBase=null;
-let toastTimer,dimensionFrame;
+const MAX_ORBIT="auto 175deg 250%";
+let toastTimer,dimensionFrame,dimensionGuides=null;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2600);}
 function renderList(){
   const matches=PRODUCTS.filter(p=>(filter==='all'||p.category===filter)&&`${p.id} ${p.name} ${p.categoryName} 경동 나비엔`.toLowerCase().includes(query));
@@ -61,6 +62,8 @@ function selectProduct(id,initial=false){
   mv.setAttribute('max-camera-orbit','auto 175deg auto');mv.setAttribute('camera-orbit',p.orbit);mv.setAttribute('camera-target','auto auto auto');
   mv.setAttribute('environment-image',p.id==='RGI350-03TAAC'?'neutral':asset('studio-environment.hdr'));
   mv.removeAttribute('auto-rotate');spinning=false;updatePressed('rotate',false);
+  // Scroll can zoom out to 2.5x the default framing; reset here so a hood "빛 전체 보기" limit does not carry over.
+  mv.maxCameraOrbit=MAX_ORBIT;
   mv.src=asset(`${p.id}.glb`);hidePointCaption();$('#dimension-lines').innerHTML='';
   $$('.toolbar [data-view]').forEach(b=>b.classList.remove('active'));
   renderList();renderDetails();renderFsSide();
@@ -369,9 +372,8 @@ function buildHotspots(){
   });
   updateOvenHotspots();
   if(showDimensions){
-    const {x:w,y:h,z:d}=modelSize,c=modelCenter;
-    const positions=[[c.x-w/2,c.y-h/2,c.z+d/2],[c.x+w/2,c.y-h/2,c.z+d/2],[c.x+w/2,c.y+h/2,c.z+d/2],[c.x+w/2,c.y-h/2,c.z-d/2]];
-    positions.forEach((v,i)=>{const e=document.createElement('span');e.slot=`hotspot-dim-${i}`;e.className='dim-anchor';e.dataset.position=v.join(' ');e.dataset.normal='0 0 1';mv.append(e);});
+    dimensionGuides=buildDimensionGuides();
+    dimensionGuides.points.forEach((v,i)=>{const e=document.createElement('span');e.slot=`hotspot-dim-${i}`;e.className='dim-anchor';e.dataset.position=v.join(' ');e.dataset.normal='0 0 1';mv.append(e);});
   }
   drawDimensions();
 }
@@ -415,14 +417,79 @@ function positionPointCaption(){
   caption.style.setProperty('--arrow-y',clamp(point.y-y,16,bubbleHeight-16)+'px');caption.style.visibility='visible';
 }
 function refreshViewerOverlays(){drawDimensions();schedulePointCaption();}
+// Like the Duoback studio, dimension guides are fixed in the model's own space and turn with it.
+// Width runs along the front of the base, depth along the base on the side the default view faces,
+// and height stands at the opposite front corner, so all three start out in view.
+function buildDimensionGuides(){
+  const {x:w,y:h,z:d}=modelSize,c=modelCenter;
+  const min={x:c.x-w/2,y:c.y-h/2,z:c.z-d/2},max={x:c.x+w/2,y:c.y+h/2,z:c.z+d/2};
+  // Model units per metre: most models are in metres, but RGI is modelled 10x larger, so offsets follow the real size.
+  const k=selected.size?w/(Number(selected.size.split("×")[0])/1000)||1:1;
+  const right=parseFloat(selected.orbit)>=0,o=.07*k,t=.03*k,y0=min.y,zf=max.z+o,points=[];
+  const xs=right?max.x+o:min.x-o,xh=right?min.x-o:max.x+o,out=right?1:-1;
+  const at=v=>points.push(v)-1,seg=(a,b)=>[at(a),at(b)];
+  const guides=[
+    {name:'가로',value:0,line:seg([min.x,y0,zf],[max.x,y0,zf]),ticks:[seg([min.x,y0,zf-t],[min.x,y0,zf+t]),seg([max.x,y0,zf-t],[max.x,y0,zf+t])],label:at([c.x,y0,zf+.07*k])},
+    {name:'깊이',value:1,line:seg([xs,y0,min.z],[xs,y0,max.z]),ticks:[seg([xs-t,y0,min.z],[xs+t,y0,min.z]),seg([xs-t,y0,max.z],[xs+t,y0,max.z])],label:at([xs+out*.08*k,y0,c.z])},
+    {name:'높이',value:2,line:seg([xh,min.y,max.z],[xh,max.y,max.z]),ticks:[seg([xh-t,min.y,max.z],[xh+t,min.y,max.z]),seg([xh-t,max.y,max.z],[xh+t,max.y,max.z])],label:at([xh-out*.02*k,c.y,max.z])}
+  ];
+  return {points,guides,min,max,k};
+}
+// Camera position and viewing direction in model space (turntable rotation undone).
+function dimensionCamera(){
+  const {theta,phi,radius}=mv.getCameraOrbit(),tg=mv.getCameraTarget(),r=-(mv.turntableRotation||0);
+  const rot=v=>[v[0]*Math.cos(r)+v[2]*Math.sin(r),v[1],-v[0]*Math.sin(r)+v[2]*Math.cos(r)];
+  const target=rot([tg.x,tg.y,tg.z]),off=rot([Math.sin(phi)*Math.sin(theta),Math.cos(phi),Math.sin(phi)*Math.cos(theta)]);
+  return {pos:target.map((v,i)=>v+off[i]*radius),dir:off.map(v=>-v)};
+}
+// True when the product's bounding box stands between the camera and p.
+function dimensionHidden(cam,p,min,max,k=1){
+  const e=.002*k,lo=[min.x+e,min.y+e,min.z+e],hi=[max.x-e,max.y-e,max.z-e];
+  let t0=0,t1=.999;
+  for(let k=0;k<3;k++){
+    const d=p[k]-cam.pos[k];
+    if(Math.abs(d)<1e-9){if(cam.pos[k]<lo[k]||cam.pos[k]>hi[k])return false;continue;}
+    let a=(lo[k]-cam.pos[k])/d,b=(hi[k]-cam.pos[k])/d;if(a>b)[a,b]=[b,a];
+    t0=Math.max(t0,a);t1=Math.min(t1,b);if(t0>t1)return false;
+  }
+  return true;
+}
 function drawDimensions(){
   const svg=$('#dimension-lines');
-  if(!showDimensions||!loaded){if(svg.childElementCount)svg.replaceChildren();return;}
+  if(!showDimensions||!loaded||!dimensionGuides){if(svg.childElementCount)svg.replaceChildren();return;}
   cancelAnimationFrame(dimensionFrame);dimensionFrame=requestAnimationFrame(()=>{
-    const points=[0,1,2,3].map(i=>mv.queryHotspot(`hotspot-dim-${i}`)?.canvasPosition);
+    const {points:world,guides,min,max,k}=dimensionGuides;
+    const points=world.map((_,i)=>mv.queryHotspot(`hotspot-dim-${i}`)?.canvasPosition);
     if(points.some(p=>!p))return;
-    const values=modelMeasurements();const unknown=!selected.size&&selected.id==='RGI350-03TAAC';const pairs=[[0,1,unknown?'가로':values[0]+' mm'],[1,2,unknown?'높이':values[2]+' mm'],[1,3,unknown?'깊이':values[1]+' mm']];
-    svg.innerHTML=pairs.map(([a,b,label])=>`<line x1="${points[a].x}" y1="${points[a].y}" x2="${points[b].x}" y2="${points[b].y}"/><text x="${(points[a].x+points[b].x)/2}" y="${(points[a].y+points[b].y)/2-10}" text-anchor="middle">${label}</text>`).join('');
+    const values=modelMeasurements();const unknown=!selected.size&&selected.id==='RGI350-03TAAC';
+    const NS='http://www.w3.org/2000/svg',make=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e;};
+    const lines=document.createElementNS(NS,'g'),labels=document.createElementNS(NS,'g');svg.replaceChildren(lines,labels);
+    const box=svg.getBoundingClientRect(),PAD_X=11,PILL_H=26,cam=dimensionCamera();
+    const depth=p=>p.reduce((s,v,k)=>s+(v-cam.pos[k])*cam.dir[k],0);
+    // Draws only the parts of a segment that the product does not hide; returns whether any part showed.
+    const draw=([ia,ib])=>{
+      const A=world[ia],B=world[ib],sa=points[ia],sb=points[ib],wa=depth(A),wb=depth(B),N=32;
+      const screen=s=>{const q=(1-s)*wa+s*wb;return{x:((1-s)*wa*sa.x+s*wb*sb.x)/q,y:((1-s)*wa*sa.y+s*wb*sb.y)/q};};
+      let start=null,shown=false;
+      for(let i=0;i<=N+1;i++){
+        const s=i/N,seen=i<=N&&!dimensionHidden(cam,A.map((v,i)=>v+(B[i]-v)*s),min,max,k);
+        if(seen&&start===null)start=s;
+        if(!seen&&start!==null){const p=screen(start),q=screen(Math.min(1,s-(i>N?1/N:.5/N)));make('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y},lines);start=null;shown=true;}
+      }
+      return shown;
+    };
+    guides.forEach(guide=>{
+      const shown=draw(guide.line);guide.ticks.forEach(draw);
+      if(!shown||dimensionHidden(cam,world[guide.label],min,max,k))return;
+      const g=make('g',{class:'dim-label'},labels),rect=make('rect',{rx:PILL_H/2,ry:PILL_H/2,height:PILL_H},g);
+      const text=make('text',{'text-anchor':'middle','dominant-baseline':'central'},g);
+      if(unknown)text.textContent=guide.name;
+      else{text.append(guide.name+' ');make('tspan',{class:'dim-value'},text).textContent=`${values[guide.value]} mm`;}
+      const pw=text.getComputedTextLength()+PAD_X*2,m=points[guide.label];
+      const cx=Math.max(pw/2+4,Math.min(box.width-pw/2-4,m.x)),cy=Math.max(PILL_H/2+4,Math.min(box.height-PILL_H/2-4,m.y));
+      rect.setAttribute('x',cx-pw/2);rect.setAttribute('y',cy-PILL_H/2);rect.setAttribute('width',pw);
+      text.setAttribute('x',cx);text.setAttribute('y',cy+.5);
+    });
   });
 }
 function modelMeasurements(){return selected.size?selected.size.split('×').map(v=>Number(v.trim())):modelSize?['x','z','y'].map(k=>Math.round(modelSize[k]*1000)):null;}
