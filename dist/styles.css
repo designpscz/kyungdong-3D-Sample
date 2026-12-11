@@ -147,3 +147,10 @@ body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 .stage,#viewer-wrap{transition:background-color .35s ease}
 .stage.has-task-light,#viewer-wrap.has-task-light{background-color:#dfe5eb}
 @media(prefers-reduced-motion:reduce){.stage,#viewer-wrap{transition:none}}
+
+/* Float the hint and controls over the full-height canvas, as in the Duoback studio. */
+.stage{padding-bottom:0}
+.stage-bottom{position:absolute;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px;z-index:4;pointer-events:none}
+.stage-bottom>p{margin:0;font-size:12px;color:#8f9398}
+.stage-bottom>.toolbar{pointer-events:auto;flex-shrink:0}
+@media(max-width:620px){.stage-bottom{bottom:14px;padding:0 6px}.stage-bottom>p{font-size:11px}}
