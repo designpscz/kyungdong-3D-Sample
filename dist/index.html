@@ -11,6 +11,7 @@
   <script defer src="lighting-scene.js"></script>
   <script defer src="oven-door.js"></script>
   <script defer src="rab-power.js"></script>
+  <script defer src="oven-power.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,18 +37,15 @@
         <model-viewer id="viewer" camera-controls disable-pan touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.05" tone-mapping="neutral" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg 250%" environment-image="assets/studio-environment.hdr" camera-orbit="30deg 75deg auto" aria-label="선택한 제품의 회전 가능한 3D 모델"></model-viewer>
         <svg id="dimension-lines" class="dimension-lines" aria-hidden="true"></svg>
         <div id="loading" class="loading"><span></span><b>3D 제품을 불러오고 있어요</b></div>
-        <button id="fullscreen" class="icon-button fullscreen" title="전체 화면" aria-label="3D 화면 전체 화면으로 보기"><span data-icon="expand"></span></button>
         <div id="point-caption" class="point-caption" role="note" aria-live="polite" aria-atomic="true" hidden></div>
-        <div class="fs-side" id="fs-side"></div>
-        <div class="toolbar fs-tools" role="group" aria-label="전체 화면 보기 도구"><button data-sync="dimensions" aria-pressed="false"><span data-icon="ruler"></span>치수</button><button data-sync="points" class="active" aria-pressed="true"><span data-icon="target"></span>포인트</button></div>
-      </div>
-      <div class="stage-bottom"><p id="viewer-hint">3D 제품을 자유롭게 돌려보세요.</p>
-        <div class="toolbar" aria-label="3D 보기 도구">
-          <button data-view="front"><span data-icon="front"></span>정면</button><button data-view="side"><span data-icon="side"></span>측면</button><button data-view="back"><span data-icon="back"></span>후면</button><button data-view="bottom"><span data-icon="layers"></span>하단</button>
-          <span class="tool-divider"></span><button id="dimensions" aria-pressed="false"><span data-icon="ruler"></span>치수</button><button id="points" class="active" aria-pressed="true"><span data-icon="target"></span>포인트</button>
-          <span class="tool-divider"></span><button id="rotate" class="square" title="자동 회전" aria-label="자동 회전" aria-pressed="false"><span data-icon="rotate"></span></button><button id="reset" class="square" title="시점 초기화" aria-label="시점 초기화"><span data-icon="reset"></span></button><button id="help" class="square" title="조작 방법" aria-label="조작 방법"><span data-icon="info"></span></button>
+        <div class="viewer-corner" id="viewer-corner" role="group" aria-label="3D 화면 도구">
+          <button id="fullscreen" class="corner-button" type="button" title="전체 화면" aria-label="3D 화면 전체 화면으로 보기"><span data-icon="expand"></span></button>
+          <button id="dimensions" class="corner-button" type="button" title="치수" aria-label="치수" aria-pressed="false"><span data-icon="ruler"></span></button>
+          <button id="points" class="corner-button active" type="button" title="포인트" aria-label="포인트" aria-pressed="true"><span data-icon="target"></span></button>
+          <div class="fs-side" id="fs-side"></div>
         </div>
       </div>
+      <div class="stage-bottom"><p id="viewer-hint">3D 제품을 자유롭게 돌려보세요.</p></div>
     </section>
     <aside class="details panel" aria-label="선택한 제품 상세 정보">
       <div class="detail-scroll">
@@ -59,7 +57,6 @@
       <div class="purchase"><div class="eyebrow">제품 구매 안내</div><h3>경동의 제품을 만나보세요</h3><p id="purchase-model"></p><a id="product-link" class="purchase-button" href="https://www.navienhouse.com/" target="_blank" rel="noopener noreferrer">공식 제품 정보 보기<span data-icon="external"></span></a><div id="launch-status" class="launch-status" hidden>출시 예정</div><small>판매가 및 구매 조건은 공식 판매처에서 확인하세요.</small></div>
     </aside>
   </main>
-  <dialog id="help-dialog"><button class="dialog-close icon-button" aria-label="닫기"><span data-icon="close"></span></button><div class="help-visual" data-icon="rotate"></div><div class="eyebrow">EXPLORE IN 360°</div><h2>직접 돌려보면 더 잘 보여요.</h2><p>마우스로 드래그해 제품을 회전하고,<br>휠을 굴려 디테일을 확대해 보세요.</p><div class="help-tips"><span><b>모바일</b> 한 손가락으로 회전 · 두 손가락으로 확대</span><span><b>포인트</b> 제품 위 번호를 눌러 각 부분 살펴보기</span><span><b>치수</b> 3D 모델의 가로 · 높이 · 깊이 확인</span></div><button class="primary dialog-close">둘러보기</button></dialog>
   <div id="toast" class="toast" role="status"></div>
 </body>
 </html>

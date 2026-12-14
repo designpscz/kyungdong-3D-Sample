@@ -26,4 +26,5 @@ assert.equal(scripts.find(([,attributes])=>attributes.includes('module'))[2],fs.
 assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/lighting-scene.js'),'utf8')),'Standalone must embed its task-light scene script');
 assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/oven-door.js'),'utf8')),'Standalone must embed its oven door animation script');
 assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/rab-power.js'),'utf8')),'Standalone must embed its RAB power indicators script');
+assert.ok(scripts.some(([,attributes,code])=>!attributes.includes('module')&&code===fs.readFileSync(path.join(__dirname,'dist/oven-power.js'),'utf8')),'Standalone must embed its oven LED display script');
 console.log('Standalone verified: 4 complete GLB models, valid HDR decoder suffix, preserved lighting bytes and door animation scripts.');
