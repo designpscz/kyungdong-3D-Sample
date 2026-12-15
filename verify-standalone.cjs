@@ -3,6 +3,7 @@ const html=fs.readFileSync(path.resolve(__dirname,'../경동_3D_제품스튜디�
 const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
 const embedded=scripts.find(([,attributes,code])=>!attributes.includes('module')&&code.startsWith('window.__ASSETS='));
 assert.ok(embedded,'Standalone must include its model and environment assets');
+const revisions=vm.runInNewContext('('+/assetRevisions=(\{[^}]*\})/.exec(fs.readFileSync(path.join(__dirname,'dist/app.js'),'utf8'))[1]+')');
 const context={window:{}};vm.runInNewContext(embedded[2],context);
 for(const [name,url] of Object.entries(context.window.__ASSETS)){
   const buffer=Buffer.from(url.slice(url.indexOf(',')+1).split('#')[0],'base64');
@@ -13,6 +14,9 @@ for(const [name,url] of Object.entries(context.window.__ASSETS)){
   }else if(name.endsWith('.glb')){
     assert.equal(buffer.subarray(0,4).toString(),'glTF');
     assert.equal(buffer.readUInt32LE(8),buffer.length,'Embedded GLB length must match its header');
+    const revision=revisions[name];
+    if(revision)assert.equal(revision,crypto.createHash('sha256').update(buffer).digest('hex').slice(0,12),'assetRevisions in dist/app.js must match '+name+', or browsers keep the old one');
+    if(name==='RGI350-03TAAC.glb')assert.ok(buffer.length<3*1024*1024,'Keep the RGI front texture compressed as WebP');
     if(name==='EOF-1413NT.glb'){
       const model=JSON.parse(buffer.subarray(20,20+buffer.readUInt32LE(12)).toString());
       const lamp=model.nodes.find(node=>node.extras?.navienOvenCavityLight);
@@ -22,8 +26,6 @@ for(const [name,url] of Object.entries(context.window.__ASSETS)){
       assert.equal(definition.intensity,0,'Cavity light must load off until the power button enables it');
       assert.ok(model.materials.some(material=>material.name==='Right wall perforated stainless lamp guard'),'Oven must preserve the detailed right lamp guard');
       assert.ok(buffer.length<9*1024*1024,'Keep the oven model light: flat steel must not be split into fine triangles');
-      const revision=/'EOF-1413NT\.glb':'([0-9a-f]+)'/.exec(fs.readFileSync(path.join(__dirname,'dist/app.js'),'utf8'))?.[1];
-      assert.equal(revision,crypto.createHash('sha256').update(buffer).digest('hex').slice(0,12),'assetRevisions in dist/app.js must match the oven model, or browsers keep the old one');
       const binaryStart=28+buffer.readUInt32LE(12);
       const readAccessor=(id,width)=>{
         const accessor=model.accessors[id],view=model.bufferViews[accessor.bufferView],offset=binaryStart+(view.byteOffset||0)+(accessor.byteOffset||0);

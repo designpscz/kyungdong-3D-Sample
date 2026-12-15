@@ -1,6 +1,6 @@
 /* Product content comes from the supplied models. Published RAB dimensions are
    sourced separately; dimensions calculated from 3D models are labelled as such. */
-const assetRevisions={'EOF-1413NT.glb':'bd6dc1e2d18d','RAB552-09TCAC.glb':'cf832b2763ae','RAB552-09TCAC.webp':'5540aceb2d9f'};
+const assetRevisions={'EOF-1413NT.glb':'bd6dc1e2d18d','RAB552-09TCAC.glb':'cf832b2763ae','RGI350-03TAAC.glb':'aed9d9779fc5','RAB552-09TCAC.webp':'5540aceb2d9f'};
 const asset = name => window.__ASSETS?.[name] || `assets/${name}${assetRevisions[name]?'?v='+assetRevisions[name]:''}`;
 const PRODUCTS = [
   {"id":"EOF-1413NT","scenes":[{"src":"scenes/EOF-1413NT-1.webp","alt":"주방에 놓인 나비엔 매직 멀티 광파 오븐"},{"src":"scenes/EOF-1413NT-2.webp","alt":"나비엔 매직 오븐에서 꺼낸 로스트 요리"}],"comingSoon":true,"category":"oven","categoryName":"멀티 광파 오븐","name":"멀티 광파 오븐","family":"NAVIEN MAGIC · MULTI OVEN","description":"에어프라이·전자레인지·오븐·그릴 등 10가지 조리 기능과 트리플 히팅, 80가지 자동요리를 담은 나비엔 매직 멀티 광파 오븐.","tags":["10가지 조리 기능","트리플 히팅","80가지 자동요리"],"color":"화이트","swatch":"#eeefeb","orbit":"30deg 75deg auto","size":"520 × 528 × 327",specs:[["용량","30L(가용용량 17L)"],["정격전압","220V / 60Hz"],["최대소비전력",[["전자레인지","1,500W"],["오븐","2,400W"],["그릴","2,400W"]]],["고주파출력","전자레인지 1,000W"],["제품사이즈",[["조리실","(W)351 X (D)351 X (H)240.5mm"],["제품 외형","(W)520 X (D)528 X (H)327mm"]]],["제품중량","19.2kg"],["구성품","오븐팬, 낮은석쇠, 높은석쇠, 오븐장갑"],["KC인증번호","SU07788-18005"],["전파인증번호","R-R-T8R-EON-CP3A"]],"points":[["10가지 조리 기능","에어프라이·전자레인지·오븐·그릴·간편식·토스트·베이킹·발효·식품건조·해동을 하나의 오븐으로 사용할 수 있습니다.",[0.39,0.1,0.5],"front"],["트리플 히팅","원적외선 빛, 컨벡션 대류 열풍, 1,000W 고주파 출력으로 겉부터 속까지 조리합니다.",[-0.09,0.02,-0.3],"front","interior"],["80가지 자동요리","메뉴를 선택하면 온도와 시간을 직접 맞추지 않아도 다양한 요리를 간편하게 조리할 수 있습니다.",[0.39,0.26,0.51],"front"],["Pull-down 도어","문을 아래로 내리는 방식으로 음식을 넣고 꺼낼 수 있습니다. 도어 열기 버튼으로 내부 구조를 살펴보세요.",[-0.1,0.34,0.52],null,"door"],["LED 가이드 라이팅 · 터치 & 다이얼","사용 중인 기능을 LED 가이드 라이팅으로 확인하고, 터치 버튼과 다이얼을 눌러 설정할 수 있습니다.",[0.39,-0.2,0.52],"front"],["스테인리스 조리실 · 히든 광파 그릴","스테인리스 소재의 내부와 히든 광파 그릴로 조리실을 닦아 관리할 수 있습니다.",[-0.09,0.34,-0.02],"cavity","interior"],["30L 조리실 · 분리형 회전접시","용량은 30L, 가용용량은 17L입니다. 회전접시를 분리해 세척하고 오븐팬과 높은·낮은 석쇠를 요리에 맞춰 활용할 수 있습니다.",[-0.09,-0.31,0.05],"front","interior"]],"url":null},
@@ -115,14 +115,14 @@ function prepareOvenDoor(){
     ovenDoor.setOpen(ovenOpen,false);
   }catch(error){console.warn('Oven door could not be prepared:',error.message);}
 }
-// 3D 화면 우측 상단, 도구 아이콘 아래: 고를 수 있는 색상, 그다음 후드와 오븐의 전원, 오븐의 도어 아이콘.
+// 3D 화면 우측 상단, 도구 아이콘 아래: 후드와 오븐의 전원, 오븐의 도어, 그다음 고를 수 있는 색상 아이콘.
 // 같은 조작이 정보 패널에도 있으며 상태는 함께 바뀐다.
 function renderCornerSide(){
   const p=selected;
   const colors=p.colors?`<div class="corner-colors" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="corner-button corner-color" role="radio" aria-checked="${i===colorIndex}" data-color="${i}" title="${c.name}" aria-label="${c.name}"><i style="background:${c.swatch}"></i></button>`).join('')}</div>`:'';
   const control=(id,ic)=>`<button id="${id}" class="corner-button" type="button" disabled><span>${icon(ic)}</span></button>`;
   const side=$('#corner-side');
-  side.innerHTML=colors+(p.category==='hood'||p.category==='oven'?control('corner-light','power'):'')+(p.category==='oven'?control('corner-door','door'):'');
+  side.innerHTML=(p.category==='hood'||p.category==='oven'?control('corner-light','power'):'')+(p.category==='oven'?control('corner-door','door'):'')+colors;
   side.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
   const door=$('#corner-door'),light=$('#corner-light');
   if(door)door.onclick=toggleOvenDoor;if(light)light.onclick=toggleTaskLights;
