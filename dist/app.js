@@ -1,6 +1,6 @@
 /* Product content comes from the supplied models. Published RAB dimensions are
    sourced separately; dimensions calculated from 3D models are labelled as such. */
-const assetRevisions={'RAB552-09TCAC.glb':'cf832b2763ae','RAB552-09TCAC.webp':'5540aceb2d9f'};
+const assetRevisions={'EOF-1413NT.glb':'bd6dc1e2d18d','RAB552-09TCAC.glb':'cf832b2763ae','RAB552-09TCAC.webp':'5540aceb2d9f'};
 const asset = name => window.__ASSETS?.[name] || `assets/${name}${assetRevisions[name]?'?v='+assetRevisions[name]:''}`;
 const PRODUCTS = [
   {"id":"EOF-1413NT","scenes":[{"src":"scenes/EOF-1413NT-1.webp","alt":"주방에 놓인 나비엔 매직 멀티 광파 오븐"},{"src":"scenes/EOF-1413NT-2.webp","alt":"나비엔 매직 오븐에서 꺼낸 로스트 요리"}],"comingSoon":true,"category":"oven","categoryName":"멀티 광파 오븐","name":"멀티 광파 오븐","family":"NAVIEN MAGIC · MULTI OVEN","description":"에어프라이·전자레인지·오븐·그릴 등 10가지 조리 기능과 트리플 히팅, 80가지 자동요리를 담은 나비엔 매직 멀티 광파 오븐.","tags":["10가지 조리 기능","트리플 히팅","80가지 자동요리"],"color":"화이트","swatch":"#eeefeb","orbit":"30deg 75deg auto","size":"520 × 528 × 327",specs:[["용량","30L(가용용량 17L)"],["정격전압","220V / 60Hz"],["최대소비전력",[["전자레인지","1,500W"],["오븐","2,400W"],["그릴","2,400W"]]],["고주파출력","전자레인지 1,000W"],["제품사이즈",[["조리실","(W)351 X (D)351 X (H)240.5mm"],["제품 외형","(W)520 X (D)528 X (H)327mm"]]],["제품중량","19.2kg"],["구성품","오븐팬, 낮은석쇠, 높은석쇠, 오븐장갑"],["KC인증번호","SU07788-18005"],["전파인증번호","R-R-T8R-EON-CP3A"]],"points":[["10가지 조리 기능","에어프라이·전자레인지·오븐·그릴·간편식·토스트·베이킹·발효·식품건조·해동을 하나의 오븐으로 사용할 수 있습니다.",[0.39,0.1,0.5],"front"],["트리플 히팅","원적외선 빛, 컨벡션 대류 열풍, 1,000W 고주파 출력으로 겉부터 속까지 조리합니다.",[-0.09,0.02,-0.3],"front","interior"],["80가지 자동요리","메뉴를 선택하면 온도와 시간을 직접 맞추지 않아도 다양한 요리를 간편하게 조리할 수 있습니다.",[0.39,0.26,0.51],"front"],["Pull-down 도어","문을 아래로 내리는 방식으로 음식을 넣고 꺼낼 수 있습니다. 도어 열기 버튼으로 내부 구조를 살펴보세요.",[-0.1,0.34,0.52],null,"door"],["LED 가이드 라이팅 · 터치 & 다이얼","사용 중인 기능을 LED 가이드 라이팅으로 확인하고, 터치 버튼과 다이얼을 눌러 설정할 수 있습니다.",[0.39,-0.2,0.52],"front"],["스테인리스 조리실 · 히든 광파 그릴","스테인리스 소재의 내부와 히든 광파 그릴로 조리실을 닦아 관리할 수 있습니다.",[-0.09,0.34,-0.02],"cavity","interior"],["30L 조리실 · 분리형 회전접시","용량은 30L, 가용용량은 17L입니다. 회전접시를 분리해 세척하고 오븐팬과 높은·낮은 석쇠를 요리에 맞춰 활용할 수 있습니다.",[-0.09,-0.31,0.05],"front","interior"]],"url":null},
@@ -64,14 +64,14 @@ function selectProduct(id,initial=false){
   mv.innerHTML='';mv.alt=`경동 ${p.name} ${p.id} 3D 모델`;
   mv.setAttribute('max-camera-orbit','auto 175deg auto');mv.setAttribute('camera-orbit',p.orbit);mv.setAttribute('camera-target','auto auto auto');
   mv.setAttribute('environment-image',p.id==='RGI350-03TAAC'?'neutral':asset('studio-environment.hdr'));
-  // Scroll can zoom out to 2.5x the default framing; reset here so a hood "빛 전체 보기" limit does not carry over.
+  // Scroll can zoom out to 2.5x the default framing.
   mv.maxCameraOrbit=p.cornerTools?CORNER_MAX_ORBIT:MAX_ORBIT;
   // Small parts need a narrow view. Set the limit here only: changing it makes model-viewer jump to the goal,
   // which would skip the zoom-in motion of a point.
   mv.minFieldOfView=p.cornerTools?'auto':'2deg';
   leavePointFocus();
   mv.src=asset(`${p.id}.glb`);hidePointCaption();$('#dimension-lines').innerHTML='';
-  renderList();renderDetails();renderFsSide();
+  renderList();renderDetails();renderCornerSide();
   const url=new URL(location.href);url.searchParams.set('product',p.id);try{history.replaceState(null,'',url);}catch{}
 }
 mv.addEventListener('load',()=>{
@@ -115,25 +115,25 @@ function prepareOvenDoor(){
     ovenDoor.setOpen(ovenOpen,false);
   }catch(error){console.warn('Oven door could not be prepared:',error.message);}
 }
-// 전체 화면의 우측 상단, 도구 아이콘 아래: 고를 수 있는 색상, 그다음 후드와 오븐의 전원, 오븐의 도어 아이콘.
-// 일반 화면에서는 같은 조작이 정보 패널에 있다.
-function renderFsSide(){
+// 3D 화면 우측 상단, 도구 아이콘 아래: 고를 수 있는 색상, 그다음 후드와 오븐의 전원, 오븐의 도어 아이콘.
+// 같은 조작이 정보 패널에도 있으며 상태는 함께 바뀐다.
+function renderCornerSide(){
   const p=selected;
-  const colors=p.colors?`<div class="fs-colors" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="corner-button fs-color" role="radio" aria-checked="${i===colorIndex}" data-color="${i}" title="${c.name}" aria-label="${c.name}"><i style="background:${c.swatch}"></i></button>`).join('')}</div>`:'';
+  const colors=p.colors?`<div class="corner-colors" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="corner-button corner-color" role="radio" aria-checked="${i===colorIndex}" data-color="${i}" title="${c.name}" aria-label="${c.name}"><i style="background:${c.swatch}"></i></button>`).join('')}</div>`:'';
   const control=(id,ic)=>`<button id="${id}" class="corner-button" type="button" disabled><span>${icon(ic)}</span></button>`;
-  const side=$('#fs-side');
-  side.innerHTML=colors+(p.category==='hood'||p.category==='oven'?control('fs-light','power'):'')+(p.category==='oven'?control('fs-door','door'):'');
+  const side=$('#corner-side');
+  side.innerHTML=colors+(p.category==='hood'||p.category==='oven'?control('corner-light','power'):'')+(p.category==='oven'?control('corner-door','door'):'');
   side.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
-  const door=$('#fs-door'),light=$('#fs-light');
+  const door=$('#corner-door'),light=$('#corner-light');
   if(door)door.onclick=toggleOvenDoor;if(light)light.onclick=toggleTaskLights;
   updateDoorButton();updateLightButton();
 }
-function setFsControl(button,on,disabled,label){
+function setCornerControl(button,on,disabled,label){
   if(!button)return;
   button.disabled=disabled;button.classList.toggle('active',on);button.title=label;button.setAttribute('aria-label',label);
 }
 function updateDoorButton(){
-  setFsControl($('#fs-door'),ovenOpen,!loaded||!ovenDoor,ovenOpen?'도어 닫기':'도어 열기');
+  setCornerControl($('#corner-door'),ovenOpen,!loaded||!ovenDoor,ovenOpen?'도어 닫기':'도어 열기');
   const button=$('#door-toggle');if(!button)return;
   button.disabled=!loaded||!ovenDoor;updatePressed('door-toggle',ovenOpen);
   button.dataset.state=ovenOpen?'open':'closed';$('#door-label').textContent=ovenOpen?'도어 닫기':'도어 열기';
@@ -161,18 +161,17 @@ function updateLightButton(){
   const noun='전원',label=`${noun} ${on?'끄기':'켜기'}`;
   const shown=on&&loaded&&!!lightControls&&selected.category==='hood';
   $('.stage').classList.toggle('has-task-light',shown);$('#viewer-wrap').classList.toggle('has-task-light',shown);
-  setFsControl($('#fs-light'),on,!loaded||!lightControls,label);
+  setCornerControl($('#corner-light'),on,!loaded||!lightControls,label);
   const button=$('#light-toggle');if(!button)return;
   updatePressed('light-toggle',on);$('#light-label').textContent=label;$('#light-status').textContent=on?'ON':'OFF';
   button.disabled=!loaded||!lightControls;
-  const lightView=$('#light-view');if(lightView){lightView.hidden=!on;lightView.disabled=button.disabled;}
 }
 async function prepareTaskLights(){
   if(selected.category!=='hood'&&selected.category!=='oven')return;
   const serial=loadSerial,productId=selected.id,materials=mv.model.materials;
   try{
     if(productId==='EOF-1413NT'){
-      // The oven only lights its display; it has no lamps that shine into the room.
+      // The same power button controls the display and the concealed right-side cavity lamp.
       modelPower=new window.NavienOvenPower(mv);lightControls={power:modelPower};
       applyTaskLights(lightStates.get(productId)||false);return;
     }
@@ -452,14 +451,6 @@ function focusPoint(i){
   zoomToPoint(POINT_FOCUS[selected.id][i]);
   schedulePointCaption();
 }
-function showLightOverview(){
-  if(!lightRig)return;
-  const below=!lightContext();
-  hidePointCaption();leavePointFocus();mv.cameraTarget='auto auto auto';
-  lightRig.zoomToLight();
-  // The beam is hidden when looking up at the hood, as after the filter and LED points, so return to the default angle.
-  if(below)mv.cameraOrbit=[...selected.orbit.split(' ').slice(0,2),mv.cameraOrbit.split(' ')[2]].join(' ');
-}
 // The light beam would cover the filter and LEDs when looking up at a hood.
 function lightContext(){return mv.getCameraOrbit().phi<Math.PI*.82;}
 function syncLightContext(){lightRig?.showContext(lightContext());}
@@ -569,10 +560,14 @@ function dockedCaptionSpot(point,w,h){
   if(captionDock==='right')return [Math.max(...p.map(v=>v.x),point.x+14)+16,point.y-26];
   return [point.x-w/2,Math.min(...p.map(v=>v.y),point.y-14)-16-h];
 }
+// Area of the corner tools in the pixels of the 3D view, with a small gap around it.
+function cornerBlock(width){
+  const wrap=$('#viewer-wrap').getBoundingClientRect(),scale=wrap.width/width||1,rects=[...$('#viewer-corner').children].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+  return {left:(Math.min(...rects.map(r=>r.left))-wrap.left)/scale-8,right:width,top:0,bottom:(Math.max(...rects.map(r=>r.bottom))-wrap.top)/scale+8};
+}
 // Moves a caption off the control panel (when it is the subject) and off the corner tools.
 function clearCaptionSpot(x,y,point,w,h,width,height,margin){
-  const wrap=$('#viewer-wrap').getBoundingClientRect(),scale=wrap.width/width||1,rects=[...$('#viewer-corner').children].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
-  const corner={left:(Math.min(...rects.map(r=>r.left))-wrap.left)/scale-8,right:width,top:0,bottom:(Math.max(...rects.map(r=>r.bottom))-wrap.top)/scale+8};
+  const corner=cornerBlock(width);
   const blocks=[corner],spots=[[corner.left-w,y],[x,corner.bottom]];
   if(POINT_FOCUS[selected.id]?.[selectedPoint]?.panel){
     const p=[0,1,2,3].map(i=>mv.queryHotspot(`hotspot-panel-${i}`)?.canvasPosition);
@@ -633,7 +628,7 @@ function drawDimensions(){
     const values=modelMeasurements();const unknown=!selected.size&&selected.id==='RGI350-03TAAC';
     const NS='http://www.w3.org/2000/svg',make=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e;};
     const lines=document.createElementNS(NS,'g'),labels=document.createElementNS(NS,'g');svg.replaceChildren(lines,labels);
-    const box=svg.getBoundingClientRect(),PAD_X=11,PILL_H=26,cam=dimensionCamera();
+    const box=svg.getBoundingClientRect(),corner=cornerBlock(box.width),PAD_X=11,PILL_H=26,cam=dimensionCamera();
     const depth=p=>p.reduce((s,v,k)=>s+(v-cam.pos[k])*cam.dir[k],0);
     // Draws only the parts of a segment that the product does not hide; returns whether any part showed.
     const draw=([ia,ib])=>{
@@ -657,7 +652,8 @@ function drawDimensions(){
       const pw=text.getComputedTextLength()+PAD_X*2,m=points[guide.label];
       // Zoomed in past this guide: drop its label instead of pinning it to the edge of the view.
       if(m.x<-pw/2||m.x>box.width+pw/2||m.y<-PILL_H||m.y>box.height+PILL_H){g.remove();return;}
-      const cx=Math.max(pw/2+4,Math.min(box.width-pw/2-4,m.x)),cy=Math.max(PILL_H/2+4,Math.min(box.height-PILL_H/2-4,m.y));
+      const cy=Math.max(PILL_H/2+4,Math.min(box.height-PILL_H/2-4,m.y)),end=cy-PILL_H/2<corner.bottom?corner.left:box.width-4;
+      const cx=Math.max(pw/2+4,Math.min(end-pw/2,m.x));
       rect.setAttribute('x',cx-pw/2);rect.setAttribute('y',cy-PILL_H/2);rect.setAttribute('width',pw);
       text.setAttribute('x',cx);text.setAttribute('y',cy+.5);
     });
@@ -681,10 +677,10 @@ function renderDetails(){
     content.innerHTML=`<h3 class="section-label">제품 스펙</h3><table class="spec-table"><caption class="sr-only">${p.id} 모델 스펙</caption><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${cell(v)}</td></tr>`).join('')}</tbody></table>`;return;
   }
   const measure=selected.id==='RGI350-03TAAC'?null:modelMeasurements();
-  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>전원 · LED 표시창</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('power')}</span><span id="light-label">전원 켜기</span><b id="light-status">OFF</b></button></div><div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>${p.id==='RAB552-09TCAC'?'전원 · AUTO LED · 조명':'전원 · 조작부 · LED 조명'}</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('power')}</span><span id="light-label">${'전원 켜기'}</span><b id="light-status">OFF</b></button><button id="light-view" class="secondary-button" type="button" hidden>빛 전체 보기</button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
+  content.innerHTML=`<h3 class="section-label">색상 · 구성 선택</h3>${p.colors?`<p class="section-subtitle"><span id="color-name">${p.colors[colorIndex].name}</span> · ${p.colors.length}가지 색상</p><div class="color-options" role="radiogroup" aria-label="색상 선택">${p.colors.map((c,i)=>`<button type="button" class="color-option" role="radio" aria-checked="${i===colorIndex}" data-color="${i}"><i style="background:${c.swatch}"></i>${c.name}</button>`).join('')}</div>`:`<p class="section-subtitle">${p.color}</p><div class="color-option"><i style="background:${p.swatch}"></i>${p.color}</div>`}<div class="summary-box"><div class="eyebrow">${p.size?'제품 크기 mm':'3D 모델 크기 mm'}</div><h3>${p.size|| (measure?measure.join(' × '):loaded?'실제 치수 확인 필요':'모델 불러오는 중')}</h3><p>가로 × 깊이 × 높이 · ${p.size?'제품 사양 기준':'원본 3D 모델 기준, 실제 제품 치수와 다를 수 있음'}</p>${p.category==='oven'?`<div class="simulation lighting-control"><h4>전원 · 표시창 · 내부 조명</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('power')}</span><span id="light-label">전원 켜기</span><b id="light-status">OFF</b></button></div><div class="simulation lighting-control"><h4>오븐 도어</h4><button id="door-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled data-state="closed"><span>${icon('door')}</span><span id="door-label">도어 열기</span><b id="door-status">닫힘</b></button></div>`:''}${p.category==='hood'?`<div class="simulation lighting-control"><h4>${p.id==='RAB552-09TCAC'?'전원 · AUTO LED · 조명':'전원 · 조작부 · LED 조명'}</h4><button id="light-toggle" class="lighting-toggle" type="button" aria-pressed="false" disabled><span>${icon('power')}</span><span id="light-label">${'전원 켜기'}</span><b id="light-status">OFF</b></button></div>`:''}</div><h3 class="section-label">주요 포인트</h3><div class="feature-list">${p.points.map(([title,desc],i)=>`<button class="feature-row" data-point="${i}"><span>${i+1}</span><div><b>${title}</b><p>${desc}</p></div></button>`).join('')}</div>`;
   $$('[data-color]').forEach(b=>b.onclick=()=>selectColor(Number(b.dataset.color)));
   const doorButton=$('#door-toggle');if(doorButton){doorButton.onclick=toggleOvenDoor;updateDoorButton();}
-  const lightButton=$('#light-toggle');if(lightButton){lightButton.onclick=toggleTaskLights;if($('#light-view'))$('#light-view').onclick=showLightOverview;updateLightButton();}
+  const lightButton=$('#light-toggle');if(lightButton){lightButton.onclick=toggleTaskLights;updateLightButton();}
   $$('[data-point]').forEach(b=>b.onclick=()=>focusPoint(Number(b.dataset.point)));
 }
 $$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderList();});

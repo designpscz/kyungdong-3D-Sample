@@ -4,8 +4,6 @@ window.NavienLightRig=class {
   constructor(viewer,productId,size,center){
     this.viewer=viewer;
     this.api=window.NavienThree;this.scene=this.api.getScene(viewer);
-    // RGI starts at 135% of the default framing, so undo that to keep the same overview distance.
-    this.overviewRadius=viewer.getCameraOrbit().radius*2.1/(productId==='RGI350-03TAAC'?1.35:1);
     const T=this.api,{x:w,y:h,z:d}=size,c=center,minY=c.y-h/2;
     this.gap=w*(productId==='RAB552-09TCAC'?.65:1.45);
     this.floorY=minY-this.gap;this.height=h+this.gap;this.center=c;
@@ -89,12 +87,6 @@ window.NavienLightRig=class {
   }
   setEnabled(on){
     this.enabled=on;this.shown=this.shown||on;this.root.visible=on;this.scene.queueRender();
-  }
-  zoomToLight(){
-    const orbit=this.viewer.getCameraOrbit(),radius=Math.max(orbit.radius,this.overviewRadius);
-    // This explicit action only zooms out. Never move the orbit center or change angles.
-    this.viewer.maxCameraOrbit=`auto 175deg ${radius*2}m`;
-    this.viewer.cameraOrbit=`${orbit.theta*180/Math.PI}deg ${orbit.phi*180/Math.PI}deg ${radius}m`;
   }
   showContext(visible){this.root.visible=this.enabled&&visible;this.scene.queueRender();}
   dispose(){
