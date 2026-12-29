@@ -108,7 +108,7 @@ function prepareOvenDoor(){
   if(selected.id!=='EOF-1413NT')return;
   try{
     ovenDoor=new window.NavienOvenDoor(mv,()=>{
-      updateDoorButton();updateOvenHotspots();
+      updateOvenHotspots();
       // Keep the handle in view when the door opens or closes while its point is selected.
       const focus=POINT_FOCUS[selected.id][selectedPoint];if(focus?.door&&ovenDoor&&!ovenDoor.moving)zoomToPoint(focus);
     });
@@ -141,7 +141,7 @@ function updateDoorButton(){
 }
 function toggleOvenDoor(){
   if(!loaded||!ovenDoor)return;
-  ovenOpen=!ovenOpen;ovenDoor.setOpen(ovenOpen);
+  ovenOpen=!ovenOpen;updateDoorButton();ovenDoor.setOpen(ovenOpen);
 }
 function updateOvenHotspots(){
   if(!ovenDoor)return;
@@ -255,6 +255,7 @@ function applyTaskLights(on){
 }
 function toggleTaskLights(){
   if(!loaded||!lightControls)return;
+  ovenDoor?.showBody(); // The still picture used while the door moves shows the old lights.
   applyTaskLights(!lightStates.get(selected.id));hidePointCaption();
 
 }
@@ -696,4 +697,11 @@ window.addEventListener('resize',refreshViewerOverlays);
 new ResizeObserver(refreshViewerOverlays).observe($('#viewer-wrap'));
 if(matchMedia('(pointer:coarse)').matches)$('#viewer-hint').textContent='한 손가락으로 회전 · 두 손가락으로 확대해 보세요.';
 const requested=new URLSearchParams(location.search).get('product');
-customElements.whenDefined('model-viewer').then(()=>selectProduct(PRODUCTS.some(p=>p.id===requested)?requested:PRODUCTS[0].id,true));
+// Without graphics acceleration the CPU has to move every pixel, so high-density screens draw 3D at 100%.
+function limitSoftwareRendering(){
+  try{
+    const gl=window.NavienThree.getRenderer().threeRenderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
+    if(info&&/Basic Render|SwiftShader|llvmpipe|softpipe|software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)))window.NavienMaxPixelRatio=1;
+  }catch(error){console.warn('Graphics check skipped:',error.message);}
+}
+customElements.whenDefined('model-viewer').then(limitSoftwareRendering).then(()=>selectProduct(PRODUCTS.some(p=>p.id===requested)?requested:PRODUCTS[0].id,true));
