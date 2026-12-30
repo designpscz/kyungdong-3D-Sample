@@ -29,6 +29,8 @@ const MAX_ORBIT="auto 175deg 250%";
 // Products with cornerTools use the framing of the product detail page viewer.
 const CORNER_MAX_ORBIT="auto 180deg 400%",CORNER_FOV=30;
 let pointFocus=null,focusCount=0,captionDock=null;
+// Wheel zoom towards the pointer: the default view's span, the pointer's spot, and how far the view is moved.
+let homeSpan=0,viewTouched=false,zoomPointer=null,zoomAim=null,zoomShift=[0,0,0];
 let toastTimer,dimensionFrame,dimensionGuides=null;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2600);}
 function renderList(){
@@ -45,6 +47,7 @@ function renderThumbnail(p){
 function selectProduct(id,initial=false){
   if(selected.id===id&&!initial)return;
   selected=PRODUCTS.find(p=>p.id===id);const p=selected;
+  homeSpan=0;viewTouched=false;releaseZoom();
   loadSerial++;loaded=false;modelSize=null;modelCenter=null;selectedPoint=-1;
   if(lightRig){lightRig.dispose();lightRig=null;}
   if(modelPower){modelPower.dispose();modelPower=null;}
@@ -75,7 +78,7 @@ function selectProduct(id,initial=false){
   const url=new URL(location.href);url.searchParams.set('product',p.id);try{history.replaceState(null,'',url);}catch{}
 }
 mv.addEventListener('load',()=>{
-  loaded=true;$('#loading').classList.add('hide');modelSize=mv.getDimensions();modelCenter=mv.getBoundingBoxCenter();
+  loaded=true;$('#loading').classList.add('hide');modelSize=mv.getDimensions();modelCenter=mv.getBoundingBoxCenter();homeSpan=zoomLens().span;
   snapPointsToSurface();
   prepareOvenDoor();updateDoorButton();
   buildHotspots();if(tab==='info')renderDetails();
@@ -84,9 +87,10 @@ mv.addEventListener('load',()=>{
 });
 mv.addEventListener('error',()=>{$('#loading b').textContent='모델을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';});
 mv.addEventListener('camera-change',event=>{
-  if(loaded){recenterOnZoomOut(event.detail.source);syncLightContext();}
+  if(loaded){recenterOnZoomOut(event.detail.source);followZoom(event.detail.source);syncLightContext();}
   refreshViewerOverlays();
 });
+mv.addEventListener('wheel',aimZoom,{capture:true,passive:true});
 mv.addEventListener('click',event=>{if(!event.composedPath().some(el=>el.classList?.contains('hotspot')))hidePointCaption();});
 function updatePressed(id,on){const b=$('#'+id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
 function prepareColors(){
@@ -497,7 +501,7 @@ function moveToFocus(target,theta,phi,radius,fovDegrees){
   pointFocus={target,last:null,start:null,end:Math.max(size.y,(selected.cornerTools?size.x:Math.hypot(size.x,size.z))/aspect)/1.4};
   // model-viewer ignores an unchanged value, so a tiny alternating difference re-frames a view the user has moved.
   const nudge=1+(focusCount++%2)*1e-5;
-  mv.resetTurntableRotation();
+  viewTouched=true;releaseZoom();mv.resetTurntableRotation();
   mv.cameraTarget=target.map(v=>v+'m').join(' ');mv.cameraOrbit=`${theta}deg ${phi}deg ${radius*nudge}m`;mv.fieldOfView=fovDegrees*nudge+'deg';
 }
 function zoomToPoint(focus){
@@ -526,6 +530,53 @@ function recenterOnZoomOut(source){
   if(t===1){pointFocus=null;mv.cameraTarget='auto auto auto';return;}
   const blend=t*t*(3-2*t),center=[modelCenter.x,modelCenter.y,modelCenter.z];
   mv.cameraTarget=focus.target.map((v,n)=>v+(center[n]-v)*blend+'m').join(' ');
+}
+// Wheel zoom keeps the spot under the pointer in place while the view comes closer. Zooming out leads back
+// to the middle of the product. Positions are relative to that middle.
+function releaseZoom(){zoomPointer=null;zoomAim=null;zoomShift=[0,0,0];}
+const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function zoomLens(){
+  const {theta,phi,radius}=mv.getCameraOrbit(),half=Math.tan(mv.getFieldOfView()*Math.PI/360),turn=theta-(mv.turntableRotation||0),aspect=mv.clientWidth/mv.clientHeight;
+  return {theta,phi,radius,aspect,span:radius*half,tan:half*Math.max(1,mv.getIdealAspect()/aspect),...viewVectors(turn,phi),back:[Math.sin(phi)*Math.sin(turn),Math.cos(phi),Math.sin(phi)*Math.cos(turn)]};
+}
+function aimZoom(event){
+  if(!loaded||pointFocus||!event.deltaY)return;
+  if(event.deltaY>0){zoomPointer=null;return;}
+  const {theta,phi}=zoomLens(),old=zoomPointer,x=event.clientX,y=event.clientY;
+  if(old?.spot&&old.x===x&&old.y===y&&old.theta===theta&&old.phi===phi)return;
+  zoomPointer={x,y,theta,phi,spot:spotUnderPointer({x,y})};
+}
+function spotUnderPointer({x,y}){
+  const lens=zoomLens(),{radius,tan,aspect,back,up,right}=lens,box=mv.getBoundingClientRect(),middle=[modelCenter.x,modelCenter.y,modelCenter.z];
+  const sx=((x-box.left)/box.width*2-1)*aspect*tan,sy=(1-(y-box.top)/box.height*2)*tan,hit=mv.positionAndNormalFromPoint(x,y)?.position;
+  // Beside the product, take its nearest edge.
+  const limit=[modelSize.x/2,modelSize.y/2,modelSize.z/2];
+  const point=hit?[hit.x,hit.y,hit.z].map((v,n)=>v-middle[n]):zoomShift.map((v,n)=>Math.max(-limit[n],Math.min(limit[n],v+(right[n]*sx+up[n]*sy)*radius)));
+  const offset=point.map((v,n)=>v-zoomShift[n]),depth=dot3(offset,back),scale=(radius-depth)*tan;
+  return {point,depth,x:dot3(offset,right)/scale,y:dot3(offset,up)/scale};
+}
+function followZoom(source){
+  if(source==='user-interaction')viewTouched=true;
+  if(pointFocus)return;
+  const {theta,phi,radius,span,tan,back,up,right}=zoomLens();
+  if(!viewTouched)homeSpan=span;
+  if(zoomPointer&&Math.abs(theta-zoomPointer.theta)+Math.abs(phi-zoomPointer.phi)>.001)zoomPointer=null;
+  if(span>=homeSpan){
+    zoomAim=null;
+    // A smaller product first grows in place, so look again what is under the pointer once this frame is drawn.
+    const waiting=zoomPointer;
+    if(waiting&&span>homeSpan*1.0001)queueMicrotask(()=>{if(zoomPointer===waiting&&loaded&&!pointFocus)waiting.spot=spotUnderPointer(waiting);});
+  }else if(zoomPointer){
+    const {point,depth,x,y}=zoomPointer.spot,scale=(radius-depth)*tan;
+    zoomAim={span,shift:point.map((v,n)=>v-(right[n]*x+up[n]*y)*scale-back[n]*depth)};
+  }
+  const share=zoomAim?(homeSpan-span)/(homeSpan-zoomAim.span):0,next=zoomAim?zoomAim.shift.map(v=>v*share):[0,0,0];
+  const step=next.map((v,n)=>v-zoomShift[n]);if(!step.some(Boolean))return;
+  zoomShift=next;
+  mv.cameraTarget=zoomAim?[modelCenter.x,modelCenter.y,modelCenter.z].map((v,n)=>v+next[n]+'m').join(' '):'auto auto auto';
+  // model-viewer eases its target separately from the zoom. Move it by the same step in the same frame instead.
+  const scene=window.NavienThree?.getScene(mv);if(!scene?.target)return;
+  ['x','y','z'].forEach((key,n)=>{scene.target.position[key]-=step[n];});scene.target.updateMatrixWorld();scene.queueRender();
 }
 function hidePointCaption(){
   selectedPoint=-1;captionDock=null;const caption=$('#point-caption');caption.hidden=true;$('.stage').classList.remove('has-caption');cancelAnimationFrame(pointCaptionFrame);
